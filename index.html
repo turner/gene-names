@@ -1,0 +1,1851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Genes</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background: #fefefe;
+    color: #1a1a1a;
+    padding: 4rem 2rem 6rem;
+    max-width: 960px;
+    margin: 0 auto;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header {
+    margin-bottom: 3rem;
+    border-bottom: 1px solid #1a1a1a;
+    padding-bottom: 0.75rem;
+  }
+
+  h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .subtitle {
+    font-size: 0.78rem;
+    color: #666;
+    margin-top: 0.25rem;
+    font-weight: 400;
+  }
+
+  .genes {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    height: calc(96 * 1.65rem);
+    column-gap: 0;
+  }
+
+  .gene {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: #2a2a2a;
+    padding: 0.25rem 0.45rem;
+    cursor: pointer;
+    transition: color 0.15s ease;
+    position: relative;
+    border-left: 1px solid #ddd;
+  }
+
+  .gene:nth-child(-n+96) {
+    border-left: none;
+  }
+
+  .gene:hover {
+    color: #000;
+    background: #f0f0f0;
+  }
+
+  .gene::after {
+    content: attr(data-name);
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a1a1a;
+    color: #fefefe;
+    font-size: 0.68rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    padding: 0.35rem 0.6rem;
+    border-radius: 2px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    max-width: 360px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .gene:hover::after {
+    opacity: 1;
+  }
+
+  .gene.copied {
+    color: #666;
+  }
+
+  .gene.copied::after {
+    content: "Copied";
+    opacity: 1;
+  }
+
+  footer {
+    margin-top: 3rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #ddd;
+    font-size: 0.68rem;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Human Genes</h1>
+  <p class="subtitle">1,713 genes from GenAge &amp; MedlinePlus Genetics</p>
+</header>
+
+<div class="genes">
+  <span class="gene" data-name="1-acylglycerol-3-phosphate O-acyltransferase 2">AGPAT2</span>
+  <span class="gene" data-name="3-phosphoinositide dependent protein kinase 1">PDPK1</span>
+  <span class="gene" data-name="AAAS">AAAS</span>
+  <span class="gene" data-name="AASS">AASS</span>
+  <span class="gene" data-name="ABAT">ABAT</span>
+  <span class="gene" data-name="ABCA1">ABCA1</span>
+  <span class="gene" data-name="ABCA12">ABCA12</span>
+  <span class="gene" data-name="ABCA3">ABCA3</span>
+  <span class="gene" data-name="ABCA4">ABCA4</span>
+  <span class="gene" data-name="ABCB11">ABCB11</span>
+  <span class="gene" data-name="ABCB4">ABCB4</span>
+  <span class="gene" data-name="ABCB7">ABCB7</span>
+  <span class="gene" data-name="ABCC2">ABCC2</span>
+  <span class="gene" data-name="ABCC6">ABCC6</span>
+  <span class="gene" data-name="ABCC8">ABCC8</span>
+  <span class="gene" data-name="ABCC9">ABCC9</span>
+  <span class="gene" data-name="ABCD1">ABCD1</span>
+  <span class="gene" data-name="ABCD4">ABCD4</span>
+  <span class="gene" data-name="ABCG2">ABCG2</span>
+  <span class="gene" data-name="ABCG5">ABCG5</span>
+  <span class="gene" data-name="ABCG8">ABCG8</span>
+  <span class="gene" data-name="ABHD5">ABHD5</span>
+  <span class="gene" data-name="ABL proto-oncogene 1, non-receptor tyrosine kinase">ABL1</span>
+  <span class="gene" data-name="ACAD8">ACAD8</span>
+  <span class="gene" data-name="ACAD9">ACAD9</span>
+  <span class="gene" data-name="ACADM">ACADM</span>
+  <span class="gene" data-name="ACADS">ACADS</span>
+  <span class="gene" data-name="ACADSB">ACADSB</span>
+  <span class="gene" data-name="ACADVL">ACADVL</span>
+  <span class="gene" data-name="ACAN">ACAN</span>
+  <span class="gene" data-name="ACAT1">ACAT1</span>
+  <span class="gene" data-name="ACE">ACE</span>
+  <span class="gene" data-name="ACOX1">ACOX1</span>
+  <span class="gene" data-name="ACP5">ACP5</span>
+  <span class="gene" data-name="ACSF3">ACSF3</span>
+  <span class="gene" data-name="ACTA1">ACTA1</span>
+  <span class="gene" data-name="ACTA2">ACTA2</span>
+  <span class="gene" data-name="ACTB">ACTB</span>
+  <span class="gene" data-name="ACTG1">ACTG1</span>
+  <span class="gene" data-name="ACTG2">ACTG2</span>
+  <span class="gene" data-name="activating transcription factor 2">ATF2</span>
+  <span class="gene" data-name="ACVR1">ACVR1</span>
+  <span class="gene" data-name="ACVRL1">ACVRL1</span>
+  <span class="gene" data-name="ACY1">ACY1</span>
+  <span class="gene" data-name="ADA">ADA</span>
+  <span class="gene" data-name="ADA2">ADA2</span>
+  <span class="gene" data-name="ADAMTS10">ADAMTS10</span>
+  <span class="gene" data-name="ADAMTS13">ADAMTS13</span>
+  <span class="gene" data-name="ADAMTS2">ADAMTS2</span>
+  <span class="gene" data-name="ADAMTS3">ADAMTS3</span>
+  <span class="gene" data-name="ADAMTSL2">ADAMTSL2</span>
+  <span class="gene" data-name="ADAMTSL4">ADAMTSL4</span>
+  <span class="gene" data-name="ADAR">ADAR</span>
+  <span class="gene" data-name="adenylate cyclase 5">ADCY5</span>
+  <span class="gene" data-name="ADGRE2">ADGRE2</span>
+  <span class="gene" data-name="ADGRG1">ADGRG1</span>
+  <span class="gene" data-name="ADNP">ADNP</span>
+  <span class="gene" data-name="ADSL">ADSL</span>
+  <span class="gene" data-name="AFF2">AFF2</span>
+  <span class="gene" data-name="AFF4">AFF4</span>
+  <span class="gene" data-name="AGA">AGA</span>
+  <span class="gene" data-name="AGL">AGL</span>
+  <span class="gene" data-name="AGPS">AGPS</span>
+  <span class="gene" data-name="AGT">AGT</span>
+  <span class="gene" data-name="AGXT">AGXT</span>
+  <span class="gene" data-name="AHCY">AHCY</span>
+  <span class="gene" data-name="AHDC1">AHDC1</span>
+  <span class="gene" data-name="AIP">AIP</span>
+  <span class="gene" data-name="AIRE">AIRE</span>
+  <span class="gene" data-name="AKR1D1">AKR1D1</span>
+  <span class="gene" data-name="AKT3">AKT3</span>
+  <span class="gene" data-name="ALAD">ALAD</span>
+  <span class="gene" data-name="ALAS2">ALAS2</span>
+  <span class="gene" data-name="ALDH18A1">ALDH18A1</span>
+  <span class="gene" data-name="ALDH3A2">ALDH3A2</span>
+  <span class="gene" data-name="ALDH4A1">ALDH4A1</span>
+  <span class="gene" data-name="ALDH5A1">ALDH5A1</span>
+  <span class="gene" data-name="ALDH7A1">ALDH7A1</span>
+  <span class="gene" data-name="ALDOB">ALDOB</span>
+  <span class="gene" data-name="ALG1">ALG1</span>
+  <span class="gene" data-name="ALG12">ALG12</span>
+  <span class="gene" data-name="ALG6">ALG6</span>
+  <span class="gene" data-name="ALK">ALK</span>
+  <span class="gene" data-name="ALMS1">ALMS1</span>
+  <span class="gene" data-name="ALOX12B">ALOX12B</span>
+  <span class="gene" data-name="ALOXE3">ALOXE3</span>
+  <span class="gene" data-name="alpha-2-macroglobulin">A2M</span>
+  <span class="gene" data-name="ALPL">ALPL</span>
+  <span class="gene" data-name="ALS2">ALS2</span>
+  <span class="gene" data-name="ALX1">ALX1</span>
+  <span class="gene" data-name="ALX3">ALX3</span>
+  <span class="gene" data-name="ALX4">ALX4</span>
+  <span class="gene" data-name="AMACR">AMACR</span>
+  <span class="gene" data-name="AMELX">AMELX</span>
+  <span class="gene" data-name="AMER1">AMER1</span>
+  <span class="gene" data-name="AMH">AMH</span>
+  <span class="gene" data-name="AMHR2">AMHR2</span>
+  <span class="gene" data-name="AMN">AMN</span>
+  <span class="gene" data-name="AMPD1">AMPD1</span>
+  <span class="gene" data-name="AMT">AMT</span>
+  <span class="gene" data-name="amyloid beta (A4) precursor protein">APP</span>
+  <span class="gene" data-name="androgen receptor">AR</span>
+  <span class="gene" data-name="angiotensin II receptor, type 1">AGTR1</span>
+  <span class="gene" data-name="ANK1">ANK1</span>
+  <span class="gene" data-name="ANK2">ANK2</span>
+  <span class="gene" data-name="ANKH">ANKH</span>
+  <span class="gene" data-name="ANKRD11">ANKRD11</span>
+  <span class="gene" data-name="ANO5">ANO5</span>
+  <span class="gene" data-name="ANOS1">ANOS1</span>
+  <span class="gene" data-name="ANTXR2">ANTXR2</span>
+  <span class="gene" data-name="APC">APC</span>
+  <span class="gene" data-name="APEX nuclease (multifunctional DNA repair enzyme) 1">APEX1</span>
+  <span class="gene" data-name="APOA1">APOA1</span>
+  <span class="gene" data-name="APOB">APOB</span>
+  <span class="gene" data-name="apolipoprotein C-III">APOC3</span>
+  <span class="gene" data-name="apolipoprotein E">APOE</span>
+  <span class="gene" data-name="apoptosis-inducing factor, mitochondrion-associated, 1">AIFM1</span>
+  <span class="gene" data-name="aprataxin">APTX</span>
+  <span class="gene" data-name="APRT">APRT</span>
+  <span class="gene" data-name="AQP2">AQP2</span>
+  <span class="gene" data-name="ARFGEF2">ARFGEF2</span>
+  <span class="gene" data-name="ARG1">ARG1</span>
+  <span class="gene" data-name="ARHGAP31">ARHGAP31</span>
+  <span class="gene" data-name="ARID1A">ARID1A</span>
+  <span class="gene" data-name="ARID1B">ARID1B</span>
+  <span class="gene" data-name="ARMC5">ARMC5</span>
+  <span class="gene" data-name="ARMS2">ARMS2</span>
+  <span class="gene" data-name="ARSA">ARSA</span>
+  <span class="gene" data-name="ARSB">ARSB</span>
+  <span class="gene" data-name="ARSL">ARSL</span>
+  <span class="gene" data-name="ARX">ARX</span>
+  <span class="gene" data-name="aryl hydrocarbon receptor nuclear translocator-like">ARNTL</span>
+  <span class="gene" data-name="ASAH1">ASAH1</span>
+  <span class="gene" data-name="ASH1L">ASH1L</span>
+  <span class="gene" data-name="ASL">ASL</span>
+  <span class="gene" data-name="ASNS">ASNS</span>
+  <span class="gene" data-name="ASPA">ASPA</span>
+  <span class="gene" data-name="ASPM">ASPM</span>
+  <span class="gene" data-name="ASS1">ASS1</span>
+  <span class="gene" data-name="ASXL1">ASXL1</span>
+  <span class="gene" data-name="ATG16L1">ATG16L1</span>
+  <span class="gene" data-name="ATL1">ATL1</span>
+  <span class="gene" data-name="ATM serine/threonine kinase">ATM</span>
+  <span class="gene" data-name="ATN1">ATN1</span>
+  <span class="gene" data-name="ATP synthase, H+ transporting, mitochondrial F1 complex, O subunit">ATP5O</span>
+  <span class="gene" data-name="ATP1A1">ATP1A1</span>
+  <span class="gene" data-name="ATP1A2">ATP1A2</span>
+  <span class="gene" data-name="ATP1A3">ATP1A3</span>
+  <span class="gene" data-name="ATP2A1">ATP2A1</span>
+  <span class="gene" data-name="ATP2A2">ATP2A2</span>
+  <span class="gene" data-name="ATP2C1">ATP2C1</span>
+  <span class="gene" data-name="ATP6V0A2">ATP6V0A2</span>
+  <span class="gene" data-name="ATP6V0A4">ATP6V0A4</span>
+  <span class="gene" data-name="ATP6V1B1">ATP6V1B1</span>
+  <span class="gene" data-name="ATP7A">ATP7A</span>
+  <span class="gene" data-name="ATP7B">ATP7B</span>
+  <span class="gene" data-name="ATP8B1">ATP8B1</span>
+  <span class="gene" data-name="ATR serine/threonine kinase">ATR</span>
+  <span class="gene" data-name="ATRX">ATRX</span>
+  <span class="gene" data-name="ATXN1">ATXN1</span>
+  <span class="gene" data-name="ATXN2">ATXN2</span>
+  <span class="gene" data-name="ATXN3">ATXN3</span>
+  <span class="gene" data-name="AUH">AUH</span>
+  <span class="gene" data-name="AURKC">AURKC</span>
+  <span class="gene" data-name="AVP">AVP</span>
+  <span class="gene" data-name="AVPR2">AVPR2</span>
+  <span class="gene" data-name="B-cell CLL/lymphoma 2">BCL2</span>
+  <span class="gene" data-name="B3GLCT">B3GLCT</span>
+  <span class="gene" data-name="BAP1">BAP1</span>
+  <span class="gene" data-name="BBS1">BBS1</span>
+  <span class="gene" data-name="BBS10">BBS10</span>
+  <span class="gene" data-name="BCHE">BCHE</span>
+  <span class="gene" data-name="BCKDHA">BCKDHA</span>
+  <span class="gene" data-name="BCKDHB">BCKDHB</span>
+  <span class="gene" data-name="BCL2-antagonist/killer 1">BAK1</span>
+  <span class="gene" data-name="BCL2-associated X protein">BAX</span>
+  <span class="gene" data-name="BCOR">BCOR</span>
+  <span class="gene" data-name="BCR">BCR</span>
+  <span class="gene" data-name="BCS1L">BCS1L</span>
+  <span class="gene" data-name="Berardinelli-Seip congenital lipodystrophy 2 (seipin)">BSCL2</span>
+  <span class="gene" data-name="BEST1">BEST1</span>
+  <span class="gene" data-name="BICD2">BICD2</span>
+  <span class="gene" data-name="BIN1">BIN1</span>
+  <span class="gene" data-name="Bloom syndrome, RecQ helicase-like">BLM</span>
+  <span class="gene" data-name="BMI1 proto-oncogene, polycomb ring finger">BMI1</span>
+  <span class="gene" data-name="BMPR1A">BMPR1A</span>
+  <span class="gene" data-name="BMPR2">BMPR2</span>
+  <span class="gene" data-name="BOLA3">BOLA3</span>
+  <span class="gene" data-name="BRAF">BRAF</span>
+  <span class="gene" data-name="brain-derived neurotrophic factor">BDNF</span>
+  <span class="gene" data-name="breast cancer 1, early onset">BRCA1</span>
+  <span class="gene" data-name="breast cancer 2, early onset">BRCA2</span>
+  <span class="gene" data-name="BSND">BSND</span>
+  <span class="gene" data-name="BTD">BTD</span>
+  <span class="gene" data-name="BTK">BTK</span>
+  <span class="gene" data-name="BUB1 mitotic checkpoint serine/threonine kinase B">BUB1B</span>
+  <span class="gene" data-name="BUB3 mitotic checkpoint protein">BUB3</span>
+  <span class="gene" data-name="C19orf12">C19orf12</span>
+  <span class="gene" data-name="C2">C2</span>
+  <span class="gene" data-name="C3">C3</span>
+  <span class="gene" data-name="C8A">C8A</span>
+  <span class="gene" data-name="C8B">C8B</span>
+  <span class="gene" data-name="C9orf72">C9orf72</span>
+  <span class="gene" data-name="CA12">CA12</span>
+  <span class="gene" data-name="CA5A">CA5A</span>
+  <span class="gene" data-name="CACNA1C">CACNA1C</span>
+  <span class="gene" data-name="CACNA1D">CACNA1D</span>
+  <span class="gene" data-name="CACNA1F">CACNA1F</span>
+  <span class="gene" data-name="CACNA1S">CACNA1S</span>
+  <span class="gene" data-name="calcium channel, voltage-dependent, P/Q type, alpha 1A subunit">CACNA1A</span>
+  <span class="gene" data-name="CALR">CALR</span>
+  <span class="gene" data-name="cAMP responsive element binding protein 1">CREB1</span>
+  <span class="gene" data-name="cannabinoid receptor 1 (brain)">CNR1</span>
+  <span class="gene" data-name="CAPN3">CAPN3</span>
+  <span class="gene" data-name="CARD11">CARD11</span>
+  <span class="gene" data-name="CARD14">CARD14</span>
+  <span class="gene" data-name="CARD9">CARD9</span>
+  <span class="gene" data-name="cardiotrophin 1">CTF1</span>
+  <span class="gene" data-name="casein kinase 1, epsilon">CSNK1E</span>
+  <span class="gene" data-name="CASK">CASK</span>
+  <span class="gene" data-name="CASQ2">CASQ2</span>
+  <span class="gene" data-name="CASR">CASR</span>
+  <span class="gene" data-name="catalase">CAT</span>
+  <span class="gene" data-name="catenin (cadherin-associated protein), beta 1, 88kDa">CTNNB1</span>
+  <span class="gene" data-name="CATSPER1">CATSPER1</span>
+  <span class="gene" data-name="CATSPER2">CATSPER2</span>
+  <span class="gene" data-name="CAV1">CAV1</span>
+  <span class="gene" data-name="CAV3">CAV3</span>
+  <span class="gene" data-name="CAVIN1">CAVIN1</span>
+  <span class="gene" data-name="CBFB">CBFB</span>
+  <span class="gene" data-name="CBS">CBS</span>
+  <span class="gene" data-name="CCAAT/enhancer binding protein (C/EBP), alpha">CEBPA</span>
+  <span class="gene" data-name="CCAAT/enhancer binding protein (C/EBP), beta">CEBPB</span>
+  <span class="gene" data-name="CCBE1">CCBE1</span>
+  <span class="gene" data-name="CCDC40">CCDC40</span>
+  <span class="gene" data-name="CCM2">CCM2</span>
+  <span class="gene" data-name="CCN6">CCN6</span>
+  <span class="gene" data-name="CCND2">CCND2</span>
+  <span class="gene" data-name="CD40LG">CD40LG</span>
+  <span class="gene" data-name="CDAN1">CDAN1</span>
+  <span class="gene" data-name="CDC6">CDC6</span>
+  <span class="gene" data-name="CDC73">CDC73</span>
+  <span class="gene" data-name="CDGSH iron sulfur domain 2">CISD2</span>
+  <span class="gene" data-name="CDH1">CDH1</span>
+  <span class="gene" data-name="CDH23">CDH23</span>
+  <span class="gene" data-name="CDIN1">CDIN1</span>
+  <span class="gene" data-name="CDKL5">CDKL5</span>
+  <span class="gene" data-name="CDKN1B">CDKN1B</span>
+  <span class="gene" data-name="CDKN1C">CDKN1C</span>
+  <span class="gene" data-name="CDT1">CDT1</span>
+  <span class="gene" data-name="cell division cycle 42">CDC42</span>
+  <span class="gene" data-name="CEP290">CEP290</span>
+  <span class="gene" data-name="CEP57">CEP57</span>
+  <span class="gene" data-name="CFH">CFH</span>
+  <span class="gene" data-name="CFHR5">CFHR5</span>
+  <span class="gene" data-name="CFI">CFI</span>
+  <span class="gene" data-name="CFTR">CFTR</span>
+  <span class="gene" data-name="CHAT">CHAT</span>
+  <span class="gene" data-name="CHD2">CHD2</span>
+  <span class="gene" data-name="CHD3">CHD3</span>
+  <span class="gene" data-name="CHD7">CHD7</span>
+  <span class="gene" data-name="CHD8">CHD8</span>
+  <span class="gene" data-name="checkpoint kinase 2">CHEK2</span>
+  <span class="gene" data-name="CHM">CHM</span>
+  <span class="gene" data-name="CHMP2B">CHMP2B</span>
+  <span class="gene" data-name="CHN1">CHN1</span>
+  <span class="gene" data-name="cholesteryl ester transfer protein, plasma">CETP</span>
+  <span class="gene" data-name="CHRNA2">CHRNA2</span>
+  <span class="gene" data-name="CHRNA4">CHRNA4</span>
+  <span class="gene" data-name="CHRNB2">CHRNB2</span>
+  <span class="gene" data-name="CHRNE">CHRNE</span>
+  <span class="gene" data-name="CHRNG">CHRNG</span>
+  <span class="gene" data-name="CHST3">CHST3</span>
+  <span class="gene" data-name="CIITA">CIITA</span>
+  <span class="gene" data-name="CLCF1">CLCF1</span>
+  <span class="gene" data-name="CLCN1">CLCN1</span>
+  <span class="gene" data-name="CLCN2">CLCN2</span>
+  <span class="gene" data-name="CLCN5">CLCN5</span>
+  <span class="gene" data-name="CLCN7">CLCN7</span>
+  <span class="gene" data-name="CLCNKA">CLCNKA</span>
+  <span class="gene" data-name="CLCNKB">CLCNKB</span>
+  <span class="gene" data-name="CLIP2">CLIP2</span>
+  <span class="gene" data-name="CLN3">CLN3</span>
+  <span class="gene" data-name="CLN5">CLN5</span>
+  <span class="gene" data-name="CLN6">CLN6</span>
+  <span class="gene" data-name="CLN8">CLN8</span>
+  <span class="gene" data-name="clock circadian regulator">CLOCK</span>
+  <span class="gene" data-name="CLPB">CLPB</span>
+  <span class="gene" data-name="CLPP">CLPP</span>
+  <span class="gene" data-name="CLRN1">CLRN1</span>
+  <span class="gene" data-name="clusterin">CLU</span>
+  <span class="gene" data-name="CNBP">CNBP</span>
+  <span class="gene" data-name="CNGA3">CNGA3</span>
+  <span class="gene" data-name="CNGB3">CNGB3</span>
+  <span class="gene" data-name="coenzyme Q7 homolog, ubiquinone (yeast)">COQ7</span>
+  <span class="gene" data-name="COG4">COG4</span>
+  <span class="gene" data-name="COG5">COG5</span>
+  <span class="gene" data-name="COL11A1">COL11A1</span>
+  <span class="gene" data-name="COL11A2">COL11A2</span>
+  <span class="gene" data-name="COL17A1">COL17A1</span>
+  <span class="gene" data-name="COL18A1">COL18A1</span>
+  <span class="gene" data-name="COL1A1">COL1A1</span>
+  <span class="gene" data-name="COL1A2">COL1A2</span>
+  <span class="gene" data-name="COL2A1">COL2A1</span>
+  <span class="gene" data-name="COL3A1">COL3A1</span>
+  <span class="gene" data-name="COL4A1">COL4A1</span>
+  <span class="gene" data-name="COL4A3">COL4A3</span>
+  <span class="gene" data-name="COL4A4">COL4A4</span>
+  <span class="gene" data-name="COL4A5">COL4A5</span>
+  <span class="gene" data-name="COL5A1">COL5A1</span>
+  <span class="gene" data-name="COL5A2">COL5A2</span>
+  <span class="gene" data-name="COL6A1">COL6A1</span>
+  <span class="gene" data-name="COL6A2">COL6A2</span>
+  <span class="gene" data-name="COL6A3">COL6A3</span>
+  <span class="gene" data-name="COL7A1">COL7A1</span>
+  <span class="gene" data-name="COL8A2">COL8A2</span>
+  <span class="gene" data-name="COL9A1">COL9A1</span>
+  <span class="gene" data-name="COL9A2">COL9A2</span>
+  <span class="gene" data-name="COL9A3">COL9A3</span>
+  <span class="gene" data-name="COLEC10">COLEC10</span>
+  <span class="gene" data-name="COLEC11">COLEC11</span>
+  <span class="gene" data-name="COLQ">COLQ</span>
+  <span class="gene" data-name="COMP">COMP</span>
+  <span class="gene" data-name="complement component 1, q subcomponent, A chain">C1QA</span>
+  <span class="gene" data-name="COMT">COMT</span>
+  <span class="gene" data-name="connective tissue growth factor">CTGF</span>
+  <span class="gene" data-name="COQ2">COQ2</span>
+  <span class="gene" data-name="COQ4">COQ4</span>
+  <span class="gene" data-name="COQ6">COQ6</span>
+  <span class="gene" data-name="COQ8A">COQ8A</span>
+  <span class="gene" data-name="COQ8B">COQ8B</span>
+  <span class="gene" data-name="CP">CP</span>
+  <span class="gene" data-name="CPOX">CPOX</span>
+  <span class="gene" data-name="CPS1">CPS1</span>
+  <span class="gene" data-name="CPT1A">CPT1A</span>
+  <span class="gene" data-name="CPT2">CPT2</span>
+  <span class="gene" data-name="CRB1">CRB1</span>
+  <span class="gene" data-name="CREB binding protein">CREBBP</span>
+  <span class="gene" data-name="CRLF1">CRLF1</span>
+  <span class="gene" data-name="CRPPA">CRPPA</span>
+  <span class="gene" data-name="CRX">CRX</span>
+  <span class="gene" data-name="CSF1R">CSF1R</span>
+  <span class="gene" data-name="CST3">CST3</span>
+  <span class="gene" data-name="CSTB">CSTB</span>
+  <span class="gene" data-name="CTC1">CTC1</span>
+  <span class="gene" data-name="CTDP1">CTDP1</span>
+  <span class="gene" data-name="CTNND1">CTNND1</span>
+  <span class="gene" data-name="CTNND2">CTNND2</span>
+  <span class="gene" data-name="CTNS">CTNS</span>
+  <span class="gene" data-name="CTSA">CTSA</span>
+  <span class="gene" data-name="CTSD">CTSD</span>
+  <span class="gene" data-name="CUBN">CUBN</span>
+  <span class="gene" data-name="CUL3">CUL3</span>
+  <span class="gene" data-name="CUL7">CUL7</span>
+  <span class="gene" data-name="CXCR4">CXCR4</span>
+  <span class="gene" data-name="CYB5R3">CYB5R3</span>
+  <span class="gene" data-name="CYBA">CYBA</span>
+  <span class="gene" data-name="CYBB">CYBB</span>
+  <span class="gene" data-name="cyclin A2">CCNA2</span>
+  <span class="gene" data-name="cyclin-dependent kinase 1">CDK1</span>
+  <span class="gene" data-name="cyclin-dependent kinase 7">CDK7</span>
+  <span class="gene" data-name="cyclin-dependent kinase inhibitor 1A (p21, Cip1)">CDKN1A</span>
+  <span class="gene" data-name="cyclin-dependent kinase inhibitor 2A">CDKN2A</span>
+  <span class="gene" data-name="cyclin-dependent kinase inhibitor 2B (p15, inhibits CDK4)">CDKN2B</span>
+  <span class="gene" data-name="CYLD">CYLD</span>
+  <span class="gene" data-name="CYP11B1">CYP11B1</span>
+  <span class="gene" data-name="CYP11B2">CYP11B2</span>
+  <span class="gene" data-name="CYP17A1">CYP17A1</span>
+  <span class="gene" data-name="CYP19A1">CYP19A1</span>
+  <span class="gene" data-name="CYP1B1">CYP1B1</span>
+  <span class="gene" data-name="CYP21A2">CYP21A2</span>
+  <span class="gene" data-name="CYP24A1">CYP24A1</span>
+  <span class="gene" data-name="CYP27A1">CYP27A1</span>
+  <span class="gene" data-name="CYP27B1">CYP27B1</span>
+  <span class="gene" data-name="CYP2C19">CYP2C19</span>
+  <span class="gene" data-name="CYP2C9">CYP2C9</span>
+  <span class="gene" data-name="CYP2R1">CYP2R1</span>
+  <span class="gene" data-name="CYP4V2">CYP4V2</span>
+  <span class="gene" data-name="CYP7B1">CYP7B1</span>
+  <span class="gene" data-name="D2HGDH">D2HGDH</span>
+  <span class="gene" data-name="DARS1">DARS1</span>
+  <span class="gene" data-name="DARS2">DARS2</span>
+  <span class="gene" data-name="DBH">DBH</span>
+  <span class="gene" data-name="DBT">DBT</span>
+  <span class="gene" data-name="DCAF17">DCAF17</span>
+  <span class="gene" data-name="DCC">DCC</span>
+  <span class="gene" data-name="DCN">DCN</span>
+  <span class="gene" data-name="DCTN1">DCTN1</span>
+  <span class="gene" data-name="DCX">DCX</span>
+  <span class="gene" data-name="DCXR">DCXR</span>
+  <span class="gene" data-name="DDC">DDC</span>
+  <span class="gene" data-name="DDX11">DDX11</span>
+  <span class="gene" data-name="delta-like 3 (Drosophila)">DLL3</span>
+  <span class="gene" data-name="DEPDC5">DEPDC5</span>
+  <span class="gene" data-name="DES">DES</span>
+  <span class="gene" data-name="DGUOK">DGUOK</span>
+  <span class="gene" data-name="DHCR24">DHCR24</span>
+  <span class="gene" data-name="DHCR7">DHCR7</span>
+  <span class="gene" data-name="DHH">DHH</span>
+  <span class="gene" data-name="DHODH">DHODH</span>
+  <span class="gene" data-name="diacylglycerol O-acyltransferase 1">DGAT1</span>
+  <span class="gene" data-name="DICER1">DICER1</span>
+  <span class="gene" data-name="DKC1">DKC1</span>
+  <span class="gene" data-name="DLAT">DLAT</span>
+  <span class="gene" data-name="DLD">DLD</span>
+  <span class="gene" data-name="DLG4">DLG4</span>
+  <span class="gene" data-name="DLL4">DLL4</span>
+  <span class="gene" data-name="DMD">DMD</span>
+  <span class="gene" data-name="DMPK">DMPK</span>
+  <span class="gene" data-name="DNA-damage-inducible transcript 3">DDIT3</span>
+  <span class="gene" data-name="DNAH11">DNAH11</span>
+  <span class="gene" data-name="DNAH5">DNAH5</span>
+  <span class="gene" data-name="DNAI1">DNAI1</span>
+  <span class="gene" data-name="DNAJC19">DNAJC19</span>
+  <span class="gene" data-name="DNAJC5">DNAJC5</span>
+  <span class="gene" data-name="DNM2">DNM2</span>
+  <span class="gene" data-name="DNMT1">DNMT1</span>
+  <span class="gene" data-name="DNMT3A">DNMT3A</span>
+  <span class="gene" data-name="DOCK6">DOCK6</span>
+  <span class="gene" data-name="DOCK8">DOCK8</span>
+  <span class="gene" data-name="DOK7">DOK7</span>
+  <span class="gene" data-name="DOLK">DOLK</span>
+  <span class="gene" data-name="DPY19L2">DPY19L2</span>
+  <span class="gene" data-name="DPYD">DPYD</span>
+  <span class="gene" data-name="DPYS">DPYS</span>
+  <span class="gene" data-name="DRD5">DRD5</span>
+  <span class="gene" data-name="drebrin 1">DBN1</span>
+  <span class="gene" data-name="DSC2">DSC2</span>
+  <span class="gene" data-name="DSG4">DSG4</span>
+  <span class="gene" data-name="DSP">DSP</span>
+  <span class="gene" data-name="DSPP">DSPP</span>
+  <span class="gene" data-name="DUOX2">DUOX2</span>
+  <span class="gene" data-name="DUX4">DUX4</span>
+  <span class="gene" data-name="DVL1">DVL1</span>
+  <span class="gene" data-name="DVL3">DVL3</span>
+  <span class="gene" data-name="DYNC1H1">DYNC1H1</span>
+  <span class="gene" data-name="DYNC2H1">DYNC2H1</span>
+  <span class="gene" data-name="DYRK1A">DYRK1A</span>
+  <span class="gene" data-name="DYSF">DYSF</span>
+  <span class="gene" data-name="E1A binding protein p300">EP300</span>
+  <span class="gene" data-name="E2F transcription factor 1">E2F1</span>
+  <span class="gene" data-name="early growth response 1">EGR1</span>
+  <span class="gene" data-name="EARS2">EARS2</span>
+  <span class="gene" data-name="EBP">EBP</span>
+  <span class="gene" data-name="ECM1">ECM1</span>
+  <span class="gene" data-name="EDA">EDA</span>
+  <span class="gene" data-name="EDAR">EDAR</span>
+  <span class="gene" data-name="EDARADD">EDARADD</span>
+  <span class="gene" data-name="EDN1">EDN1</span>
+  <span class="gene" data-name="EDN3">EDN3</span>
+  <span class="gene" data-name="EDNRB">EDNRB</span>
+  <span class="gene" data-name="EFEMP2">EFEMP2</span>
+  <span class="gene" data-name="EFHC1">EFHC1</span>
+  <span class="gene" data-name="EFNB1">EFNB1</span>
+  <span class="gene" data-name="EFTUD2">EFTUD2</span>
+  <span class="gene" data-name="EGF containing fibulin-like extracellular matrix protein 1">EFEMP1</span>
+  <span class="gene" data-name="EGLN1">EGLN1</span>
+  <span class="gene" data-name="EHMT1">EHMT1</span>
+  <span class="gene" data-name="EIF2AK4">EIF2AK4</span>
+  <span class="gene" data-name="EIF2B1">EIF2B1</span>
+  <span class="gene" data-name="EIF2B2">EIF2B2</span>
+  <span class="gene" data-name="EIF2B3">EIF2B3</span>
+  <span class="gene" data-name="EIF2B4">EIF2B4</span>
+  <span class="gene" data-name="EIF2B5">EIF2B5</span>
+  <span class="gene" data-name="ELANE">ELANE</span>
+  <span class="gene" data-name="elastin">ELN</span>
+  <span class="gene" data-name="ELOVL4">ELOVL4</span>
+  <span class="gene" data-name="ELP1">ELP1</span>
+  <span class="gene" data-name="emerin">EMD</span>
+  <span class="gene" data-name="EMG1">EMG1</span>
+  <span class="gene" data-name="ENAM">ENAM</span>
+  <span class="gene" data-name="ENG">ENG</span>
+  <span class="gene" data-name="ENPP1">ENPP1</span>
+  <span class="gene" data-name="EOGT">EOGT</span>
+  <span class="gene" data-name="EPAS1">EPAS1</span>
+  <span class="gene" data-name="EPCAM">EPCAM</span>
+  <span class="gene" data-name="EPG5">EPG5</span>
+  <span class="gene" data-name="epidermal growth factor receptor pathway substrate 8">EPS8</span>
+  <span class="gene" data-name="epidermal growth factor receptor">EGFR</span>
+  <span class="gene" data-name="epidermal growth factor">EGF</span>
+  <span class="gene" data-name="EPM2A">EPM2A</span>
+  <span class="gene" data-name="EPX">EPX</span>
+  <span class="gene" data-name="ERAP1">ERAP1</span>
+  <span class="gene" data-name="erb-b2 receptor tyrosine kinase 2">ERBB2</span>
+  <span class="gene" data-name="Erythropoietin receptor">EPOR</span>
+  <span class="gene" data-name="ESCO2">ESCO2</span>
+  <span class="gene" data-name="estrogen receptor 1">ESR1</span>
+  <span class="gene" data-name="ETFA">ETFA</span>
+  <span class="gene" data-name="ETFB">ETFB</span>
+  <span class="gene" data-name="ETFDH">ETFDH</span>
+  <span class="gene" data-name="ETHE1">ETHE1</span>
+  <span class="gene" data-name="ETV6">ETV6</span>
+  <span class="gene" data-name="eukaryotic translation elongation factor 1 alpha 1">EEF1A1</span>
+  <span class="gene" data-name="eukaryotic translation elongation factor 1 epsilon 1">EEF1E1</span>
+  <span class="gene" data-name="eukaryotic translation elongation factor 2">EEF2</span>
+  <span class="gene" data-name="eukaryotic translation initiation factor 5A2">EIF5A2</span>
+  <span class="gene" data-name="EVC">EVC</span>
+  <span class="gene" data-name="EVC2">EVC2</span>
+  <span class="gene" data-name="EWSR1">EWSR1</span>
+  <span class="gene" data-name="excision repair cross-complementation group 1">ERCC1</span>
+  <span class="gene" data-name="excision repair cross-complementation group 2">ERCC2</span>
+  <span class="gene" data-name="excision repair cross-complementation group 3">ERCC3</span>
+  <span class="gene" data-name="excision repair cross-complementation group 4">ERCC4</span>
+  <span class="gene" data-name="excision repair cross-complementation group 5">ERCC5</span>
+  <span class="gene" data-name="excision repair cross-complementation group 6">ERCC6</span>
+  <span class="gene" data-name="excision repair cross-complementation group 8">ERCC8</span>
+  <span class="gene" data-name="EXOSC3">EXOSC3</span>
+  <span class="gene" data-name="EXT1">EXT1</span>
+  <span class="gene" data-name="EXT2">EXT2</span>
+  <span class="gene" data-name="EYA1">EYA1</span>
+  <span class="gene" data-name="EZH2">EZH2</span>
+  <span class="gene" data-name="F10">F10</span>
+  <span class="gene" data-name="F11">F11</span>
+  <span class="gene" data-name="F12">F12</span>
+  <span class="gene" data-name="F13A1">F13A1</span>
+  <span class="gene" data-name="F13B">F13B</span>
+  <span class="gene" data-name="F2">F2</span>
+  <span class="gene" data-name="F5">F5</span>
+  <span class="gene" data-name="F7">F7</span>
+  <span class="gene" data-name="F8">F8</span>
+  <span class="gene" data-name="F9">F9</span>
+  <span class="gene" data-name="FA2H">FA2H</span>
+  <span class="gene" data-name="FAH">FAH</span>
+  <span class="gene" data-name="FAM111B">FAM111B</span>
+  <span class="gene" data-name="FAM20A">FAM20A</span>
+  <span class="gene" data-name="FANCA">FANCA</span>
+  <span class="gene" data-name="FANCC">FANCC</span>
+  <span class="gene" data-name="FANCG">FANCG</span>
+  <span class="gene" data-name="Fas cell surface death receptor">FAS</span>
+  <span class="gene" data-name="FAT4">FAT4</span>
+  <span class="gene" data-name="FBJ murine osteosarcoma viral oncogene homolog">FOS</span>
+  <span class="gene" data-name="FBLN5">FBLN5</span>
+  <span class="gene" data-name="FBN1">FBN1</span>
+  <span class="gene" data-name="FBN2">FBN2</span>
+  <span class="gene" data-name="FBXL4">FBXL4</span>
+  <span class="gene" data-name="FECH">FECH</span>
+  <span class="gene" data-name="FERMT1">FERMT1</span>
+  <span class="gene" data-name="FGA">FGA</span>
+  <span class="gene" data-name="FGB">FGB</span>
+  <span class="gene" data-name="FGD1">FGD1</span>
+  <span class="gene" data-name="FGF10">FGF10</span>
+  <span class="gene" data-name="FGF3">FGF3</span>
+  <span class="gene" data-name="FGF8">FGF8</span>
+  <span class="gene" data-name="FGFR2">FGFR2</span>
+  <span class="gene" data-name="FGFR3">FGFR3</span>
+  <span class="gene" data-name="FGFR4">FGFR4</span>
+  <span class="gene" data-name="FGG">FGG</span>
+  <span class="gene" data-name="FH">FH</span>
+  <span class="gene" data-name="FHL1">FHL1</span>
+  <span class="gene" data-name="fibroblast growth factor 21">FGF21</span>
+  <span class="gene" data-name="fibroblast growth factor 23">FGF23</span>
+  <span class="gene" data-name="fibroblast growth factor receptor 1">FGFR1</span>
+  <span class="gene" data-name="FIP1L1">FIP1L1</span>
+  <span class="gene" data-name="FKBP10">FKBP10</span>
+  <span class="gene" data-name="FKBP14">FKBP14</span>
+  <span class="gene" data-name="FKRP">FKRP</span>
+  <span class="gene" data-name="FKTN">FKTN</span>
+  <span class="gene" data-name="flap structure-specific endonuclease 1">FEN1</span>
+  <span class="gene" data-name="FLCN">FLCN</span>
+  <span class="gene" data-name="FLG">FLG</span>
+  <span class="gene" data-name="FLI1">FLI1</span>
+  <span class="gene" data-name="FLNA">FLNA</span>
+  <span class="gene" data-name="FLNB">FLNB</span>
+  <span class="gene" data-name="FLT3">FLT3</span>
+  <span class="gene" data-name="FLT4">FLT4</span>
+  <span class="gene" data-name="FMO3">FMO3</span>
+  <span class="gene" data-name="FMR1">FMR1</span>
+  <span class="gene" data-name="fms-related tyrosine kinase 1">FLT1</span>
+  <span class="gene" data-name="FN1">FN1</span>
+  <span class="gene" data-name="FOLR1">FOLR1</span>
+  <span class="gene" data-name="forkhead box M1">FOXM1</span>
+  <span class="gene" data-name="forkhead box O1">FOXO1</span>
+  <span class="gene" data-name="forkhead box O3">FOXO3</span>
+  <span class="gene" data-name="forkhead box O4">FOXO4</span>
+  <span class="gene" data-name="FOXC1">FOXC1</span>
+  <span class="gene" data-name="FOXC2">FOXC2</span>
+  <span class="gene" data-name="FOXF1">FOXF1</span>
+  <span class="gene" data-name="FOXG1">FOXG1</span>
+  <span class="gene" data-name="FOXL2">FOXL2</span>
+  <span class="gene" data-name="FOXN1">FOXN1</span>
+  <span class="gene" data-name="FOXP2">FOXP2</span>
+  <span class="gene" data-name="FOXP3">FOXP3</span>
+  <span class="gene" data-name="FRAS1">FRAS1</span>
+  <span class="gene" data-name="FREM1">FREM1</span>
+  <span class="gene" data-name="FREM2">FREM2</span>
+  <span class="gene" data-name="FRMD7">FRMD7</span>
+  <span class="gene" data-name="FTCD">FTCD</span>
+  <span class="gene" data-name="FTL">FTL</span>
+  <span class="gene" data-name="FUCA1">FUCA1</span>
+  <span class="gene" data-name="FUS">FUS</span>
+  <span class="gene" data-name="FXN">FXN</span>
+  <span class="gene" data-name="FZD2">FZD2</span>
+  <span class="gene" data-name="FZD4">FZD4</span>
+  <span class="gene" data-name="FZD6">FZD6</span>
+  <span class="gene" data-name="G6PC1">G6PC1</span>
+  <span class="gene" data-name="G6PD">G6PD</span>
+  <span class="gene" data-name="GAA">GAA</span>
+  <span class="gene" data-name="GABRA1">GABRA1</span>
+  <span class="gene" data-name="GALC">GALC</span>
+  <span class="gene" data-name="GALE">GALE</span>
+  <span class="gene" data-name="GALK1">GALK1</span>
+  <span class="gene" data-name="GALNS">GALNS</span>
+  <span class="gene" data-name="GALNT3">GALNT3</span>
+  <span class="gene" data-name="GALT">GALT</span>
+  <span class="gene" data-name="GAMT">GAMT</span>
+  <span class="gene" data-name="GAN">GAN</span>
+  <span class="gene" data-name="GARS1">GARS1</span>
+  <span class="gene" data-name="GATA1">GATA1</span>
+  <span class="gene" data-name="GATM">GATM</span>
+  <span class="gene" data-name="GBA1">GBA1</span>
+  <span class="gene" data-name="GBE1">GBE1</span>
+  <span class="gene" data-name="GCDH">GCDH</span>
+  <span class="gene" data-name="GCH1">GCH1</span>
+  <span class="gene" data-name="GCK">GCK</span>
+  <span class="gene" data-name="GCM2">GCM2</span>
+  <span class="gene" data-name="GDF3">GDF3</span>
+  <span class="gene" data-name="GDF6">GDF6</span>
+  <span class="gene" data-name="general transcription factor IIH, polypeptide 2, 44kDa">GTF2H2</span>
+  <span class="gene" data-name="GFAP">GFAP</span>
+  <span class="gene" data-name="GFM1">GFM1</span>
+  <span class="gene" data-name="GJA1">GJA1</span>
+  <span class="gene" data-name="GJB1">GJB1</span>
+  <span class="gene" data-name="GJB2">GJB2</span>
+  <span class="gene" data-name="GJB3">GJB3</span>
+  <span class="gene" data-name="GJB4">GJB4</span>
+  <span class="gene" data-name="GJB6">GJB6</span>
+  <span class="gene" data-name="GJC2">GJC2</span>
+  <span class="gene" data-name="GLA">GLA</span>
+  <span class="gene" data-name="GLB1">GLB1</span>
+  <span class="gene" data-name="GLDC">GLDC</span>
+  <span class="gene" data-name="GLI3">GLI3</span>
+  <span class="gene" data-name="GLRA1">GLRA1</span>
+  <span class="gene" data-name="glutamate-cysteine ligase, catalytic subunit">GCLC</span>
+  <span class="gene" data-name="glutamate-cysteine ligase, modifier subunit">GCLM</span>
+  <span class="gene" data-name="glutathione peroxidase 1">GPX1</span>
+  <span class="gene" data-name="glutathione peroxidase 4">GPX4</span>
+  <span class="gene" data-name="glutathione reductase">GSR</span>
+  <span class="gene" data-name="glutathione S-transferase alpha 4">GSTA4</span>
+  <span class="gene" data-name="glutathione S-transferase pi 1">GSTP1</span>
+  <span class="gene" data-name="glutathione synthetase">GSS</span>
+  <span class="gene" data-name="glycogen synthase kinase 3 alpha">GSK3A</span>
+  <span class="gene" data-name="glycogen synthase kinase 3 beta">GSK3B</span>
+  <span class="gene" data-name="GM2A">GM2A</span>
+  <span class="gene" data-name="GNA11">GNA11</span>
+  <span class="gene" data-name="GNAI3">GNAI3</span>
+  <span class="gene" data-name="GNAQ">GNAQ</span>
+  <span class="gene" data-name="GNAS">GNAS</span>
+  <span class="gene" data-name="GNAT1">GNAT1</span>
+  <span class="gene" data-name="GNAT2">GNAT2</span>
+  <span class="gene" data-name="GNE">GNE</span>
+  <span class="gene" data-name="GNMT">GNMT</span>
+  <span class="gene" data-name="GNPAT">GNPAT</span>
+  <span class="gene" data-name="GNPTAB">GNPTAB</span>
+  <span class="gene" data-name="GNPTG">GNPTG</span>
+  <span class="gene" data-name="GNS">GNS</span>
+  <span class="gene" data-name="GP1BA">GP1BA</span>
+  <span class="gene" data-name="GP1BB">GP1BB</span>
+  <span class="gene" data-name="GP6">GP6</span>
+  <span class="gene" data-name="GP9">GP9</span>
+  <span class="gene" data-name="GPC3">GPC3</span>
+  <span class="gene" data-name="GPHN">GPHN</span>
+  <span class="gene" data-name="GPI">GPI</span>
+  <span class="gene" data-name="GPR101">GPR101</span>
+  <span class="gene" data-name="GPR143">GPR143</span>
+  <span class="gene" data-name="granulin">GRN</span>
+  <span class="gene" data-name="GRHPR">GRHPR</span>
+  <span class="gene" data-name="GRIN2A">GRIN2A</span>
+  <span class="gene" data-name="GRIN2B">GRIN2B</span>
+  <span class="gene" data-name="GRIP1">GRIP1</span>
+  <span class="gene" data-name="GRM6">GRM6</span>
+  <span class="gene" data-name="growth differentiation factor 11">GDF11</span>
+  <span class="gene" data-name="growth factor receptor-bound protein 2">GRB2</span>
+  <span class="gene" data-name="growth hormone 1">GH1</span>
+  <span class="gene" data-name="growth hormone receptor">GHR</span>
+  <span class="gene" data-name="growth hormone releasing hormone receptor">GHRHR</span>
+  <span class="gene" data-name="growth hormone releasing hormone">GHRH</span>
+  <span class="gene" data-name="GSN">GSN</span>
+  <span class="gene" data-name="GTF2H5">GTF2H5</span>
+  <span class="gene" data-name="GTF2I">GTF2I</span>
+  <span class="gene" data-name="GTF2IRD1">GTF2IRD1</span>
+  <span class="gene" data-name="GUCY2D">GUCY2D</span>
+  <span class="gene" data-name="GUSB">GUSB</span>
+  <span class="gene" data-name="GYS1">GYS1</span>
+  <span class="gene" data-name="GYS2">GYS2</span>
+  <span class="gene" data-name="H19">H19</span>
+  <span class="gene" data-name="H2A histone family, member X">H2AFX</span>
+  <span class="gene" data-name="HADH">HADH</span>
+  <span class="gene" data-name="HADHA">HADHA</span>
+  <span class="gene" data-name="HADHB">HADHB</span>
+  <span class="gene" data-name="HAL">HAL</span>
+  <span class="gene" data-name="HAMP">HAMP</span>
+  <span class="gene" data-name="HARS2">HARS2</span>
+  <span class="gene" data-name="Harvey rat sarcoma viral oncogene homolog">HRAS</span>
+  <span class="gene" data-name="HAX1">HAX1</span>
+  <span class="gene" data-name="HBA1">HBA1</span>
+  <span class="gene" data-name="HBA2">HBA2</span>
+  <span class="gene" data-name="HBB">HBB</span>
+  <span class="gene" data-name="HCCS">HCCS</span>
+  <span class="gene" data-name="HCFC1">HCFC1</span>
+  <span class="gene" data-name="HCN4">HCN4</span>
+  <span class="gene" data-name="HDAC4">HDAC4</span>
+  <span class="gene" data-name="HDAC8">HDAC8</span>
+  <span class="gene" data-name="heat shock 60kDa protein 1 (chaperonin)">HSPD1</span>
+  <span class="gene" data-name="heat shock 70kDa protein 1A">HSPA1A</span>
+  <span class="gene" data-name="heat shock 70kDa protein 1B">HSPA1B</span>
+  <span class="gene" data-name="heat shock 70kDa protein 8">HSPA8</span>
+  <span class="gene" data-name="heat shock 70kDa protein 9 (mortalin)">HSPA9</span>
+  <span class="gene" data-name="heat shock protein 90kDa alpha (cytosolic), class A member 1">HSP90AA1</span>
+  <span class="gene" data-name="heat shock transcription factor 1">HSF1</span>
+  <span class="gene" data-name="helicase, lymphoid-specific">HELLS</span>
+  <span class="gene" data-name="HEPACAM">HEPACAM</span>
+  <span class="gene" data-name="HESX homeobox 1">HESX1</span>
+  <span class="gene" data-name="HEXA">HEXA</span>
+  <span class="gene" data-name="HEXB">HEXB</span>
+  <span class="gene" data-name="HFE">HFE</span>
+  <span class="gene" data-name="HGD">HGD</span>
+  <span class="gene" data-name="HGSNAT">HGSNAT</span>
+  <span class="gene" data-name="high mobility group box 1">HMGB1</span>
+  <span class="gene" data-name="high mobility group box 2">HMGB2</span>
+  <span class="gene" data-name="HINT1">HINT1</span>
+  <span class="gene" data-name="histone deacetylase 1">HDAC1</span>
+  <span class="gene" data-name="histone deacetylase 2">HDAC2</span>
+  <span class="gene" data-name="histone deacetylase 3">HDAC3</span>
+  <span class="gene" data-name="HIVEP2">HIVEP2</span>
+  <span class="gene" data-name="HJV">HJV</span>
+  <span class="gene" data-name="HLA-B">HLA-B</span>
+  <span class="gene" data-name="HLA-DPB1">HLA-DPB1</span>
+  <span class="gene" data-name="HLA-DQA1">HLA-DQA1</span>
+  <span class="gene" data-name="HLA-DQB1">HLA-DQB1</span>
+  <span class="gene" data-name="HLA-DRB1">HLA-DRB1</span>
+  <span class="gene" data-name="HLCS">HLCS</span>
+  <span class="gene" data-name="HMBS">HMBS</span>
+  <span class="gene" data-name="HMG-box transcription factor 1">HBP1</span>
+  <span class="gene" data-name="HMGCL">HMGCL</span>
+  <span class="gene" data-name="HNF1A">HNF1A</span>
+  <span class="gene" data-name="HNF1B">HNF1B</span>
+  <span class="gene" data-name="HNF4A">HNF4A</span>
+  <span class="gene" data-name="HNRNPK">HNRNPK</span>
+  <span class="gene" data-name="HOGA1">HOGA1</span>
+  <span class="gene" data-name="homeobox B7">HOXB7</span>
+  <span class="gene" data-name="homeobox C4">HOXC4</span>
+  <span class="gene" data-name="HOXA13">HOXA13</span>
+  <span class="gene" data-name="HOXB13">HOXB13</span>
+  <span class="gene" data-name="HPD">HPD</span>
+  <span class="gene" data-name="HPRT1">HPRT1</span>
+  <span class="gene" data-name="HPS1">HPS1</span>
+  <span class="gene" data-name="HPS3">HPS3</span>
+  <span class="gene" data-name="HPSE2">HPSE2</span>
+  <span class="gene" data-name="HSD17B10">HSD17B10</span>
+  <span class="gene" data-name="HSD17B3">HSD17B3</span>
+  <span class="gene" data-name="HSD17B4">HSD17B4</span>
+  <span class="gene" data-name="HSD3B2">HSD3B2</span>
+  <span class="gene" data-name="HSD3B7">HSD3B7</span>
+  <span class="gene" data-name="HSPB1">HSPB1</span>
+  <span class="gene" data-name="HSPB8">HSPB8</span>
+  <span class="gene" data-name="HSPG2">HSPG2</span>
+  <span class="gene" data-name="HtrA serine peptidase 2">HTRA2</span>
+  <span class="gene" data-name="HTRA1">HTRA1</span>
+  <span class="gene" data-name="huntingtin">HTT</span>
+  <span class="gene" data-name="HYCC1">HYCC1</span>
+  <span class="gene" data-name="hypermethylated in cancer 1">HIC1</span>
+  <span class="gene" data-name="hypoxia inducible factor 1, alpha subunit">HIF1A</span>
+  <span class="gene" data-name="IDH1">IDH1</span>
+  <span class="gene" data-name="IDH2">IDH2</span>
+  <span class="gene" data-name="IDS">IDS</span>
+  <span class="gene" data-name="IDUA">IDUA</span>
+  <span class="gene" data-name="IFIH1">IFIH1</span>
+  <span class="gene" data-name="IFT122">IFT122</span>
+  <span class="gene" data-name="IFT140">IFT140</span>
+  <span class="gene" data-name="IFT43">IFT43</span>
+  <span class="gene" data-name="IFT80">IFT80</span>
+  <span class="gene" data-name="IGFBP7">IGFBP7</span>
+  <span class="gene" data-name="IGHMBP2">IGHMBP2</span>
+  <span class="gene" data-name="IKBKG">IKBKG</span>
+  <span class="gene" data-name="IL17RC">IL17RC</span>
+  <span class="gene" data-name="IL1A">IL1A</span>
+  <span class="gene" data-name="IL23R">IL23R</span>
+  <span class="gene" data-name="IL31RA">IL31RA</span>
+  <span class="gene" data-name="IL36RN">IL36RN</span>
+  <span class="gene" data-name="inhibitor of kappa light polypeptide gene enhancer in B-cells, kinase beta">IKBKB</span>
+  <span class="gene" data-name="insulin receptor substrate 1">IRS1</span>
+  <span class="gene" data-name="insulin receptor substrate 2">IRS2</span>
+  <span class="gene" data-name="insulin receptor">INSR</span>
+  <span class="gene" data-name="insulin-like growth factor 1 (somatomedin C)">IGF1</span>
+  <span class="gene" data-name="insulin-like growth factor 1 receptor">IGF1R</span>
+  <span class="gene" data-name="insulin-like growth factor 2">IGF2</span>
+  <span class="gene" data-name="insulin-like growth factor binding protein 2, 36kDa">IGFBP2</span>
+  <span class="gene" data-name="insulin-like growth factor binding protein 3">IGFBP3</span>
+  <span class="gene" data-name="insulin">INS</span>
+  <span class="gene" data-name="Interferon beta">IFNB1</span>
+  <span class="gene" data-name="interleukin 2 receptor, gamma">IL2RG</span>
+  <span class="gene" data-name="interleukin 2">IL2</span>
+  <span class="gene" data-name="interleukin 6">IL6</span>
+  <span class="gene" data-name="interleukin 7 receptor">IL7R</span>
+  <span class="gene" data-name="interleukin 7">IL7</span>
+  <span class="gene" data-name="IRAK4">IRAK4</span>
+  <span class="gene" data-name="IRF5">IRF5</span>
+  <span class="gene" data-name="IRF6">IRF6</span>
+  <span class="gene" data-name="IRGM">IRGM</span>
+  <span class="gene" data-name="ISCU">ISCU</span>
+  <span class="gene" data-name="ITGA2B">ITGA2B</span>
+  <span class="gene" data-name="ITGA6">ITGA6</span>
+  <span class="gene" data-name="ITGB2">ITGB2</span>
+  <span class="gene" data-name="ITGB3">ITGB3</span>
+  <span class="gene" data-name="ITGB4">ITGB4</span>
+  <span class="gene" data-name="ITM2B">ITM2B</span>
+  <span class="gene" data-name="ITPKC">ITPKC</span>
+  <span class="gene" data-name="ITPR1">ITPR1</span>
+  <span class="gene" data-name="IVD">IVD</span>
+  <span class="gene" data-name="JAG1">JAG1</span>
+  <span class="gene" data-name="JAK3">JAK3</span>
+  <span class="gene" data-name="Janus kinase 2">JAK2</span>
+  <span class="gene" data-name="JPH3">JPH3</span>
+  <span class="gene" data-name="jun D proto-oncogene">JUND</span>
+  <span class="gene" data-name="jun proto-oncogene">JUN</span>
+  <span class="gene" data-name="JUP">JUP</span>
+  <span class="gene" data-name="KANK2">KANK2</span>
+  <span class="gene" data-name="KANSL1">KANSL1</span>
+  <span class="gene" data-name="KAT6B">KAT6B</span>
+  <span class="gene" data-name="KCNA1">KCNA1</span>
+  <span class="gene" data-name="KCNB1">KCNB1</span>
+  <span class="gene" data-name="KCNE1">KCNE1</span>
+  <span class="gene" data-name="KCNH2">KCNH2</span>
+  <span class="gene" data-name="KCNJ1">KCNJ1</span>
+  <span class="gene" data-name="KCNJ11">KCNJ11</span>
+  <span class="gene" data-name="KCNJ2">KCNJ2</span>
+  <span class="gene" data-name="KCNJ5">KCNJ5</span>
+  <span class="gene" data-name="KCNK9">KCNK9</span>
+  <span class="gene" data-name="KCNQ1">KCNQ1</span>
+  <span class="gene" data-name="KCNQ1OT1">KCNQ1OT1</span>
+  <span class="gene" data-name="KCNQ2">KCNQ2</span>
+  <span class="gene" data-name="KCNQ3">KCNQ3</span>
+  <span class="gene" data-name="KCNQ4">KCNQ4</span>
+  <span class="gene" data-name="KCNT1">KCNT1</span>
+  <span class="gene" data-name="KCTD1">KCTD1</span>
+  <span class="gene" data-name="KDM6A">KDM6A</span>
+  <span class="gene" data-name="KHDC3L">KHDC3L</span>
+  <span class="gene" data-name="KIF1B">KIF1B</span>
+  <span class="gene" data-name="KIF21A">KIF21A</span>
+  <span class="gene" data-name="KIF23">KIF23</span>
+  <span class="gene" data-name="KIF7">KIF7</span>
+  <span class="gene" data-name="KIT">KIT</span>
+  <span class="gene" data-name="KLF1">KLF1</span>
+  <span class="gene" data-name="KLHL3">KLHL3</span>
+  <span class="gene" data-name="KLKB1">KLKB1</span>
+  <span class="gene" data-name="KLLN">KLLN</span>
+  <span class="gene" data-name="klotho">KL</span>
+  <span class="gene" data-name="KMT2D">KMT2D</span>
+  <span class="gene" data-name="KRAS">KRAS</span>
+  <span class="gene" data-name="KRIT1">KRIT1</span>
+  <span class="gene" data-name="KRT1">KRT1</span>
+  <span class="gene" data-name="KRT10">KRT10</span>
+  <span class="gene" data-name="KRT12">KRT12</span>
+  <span class="gene" data-name="KRT13">KRT13</span>
+  <span class="gene" data-name="KRT14">KRT14</span>
+  <span class="gene" data-name="KRT16">KRT16</span>
+  <span class="gene" data-name="KRT17">KRT17</span>
+  <span class="gene" data-name="KRT3">KRT3</span>
+  <span class="gene" data-name="KRT4">KRT4</span>
+  <span class="gene" data-name="KRT5">KRT5</span>
+  <span class="gene" data-name="KRT6A">KRT6A</span>
+  <span class="gene" data-name="KRT6B">KRT6B</span>
+  <span class="gene" data-name="KRT6C">KRT6C</span>
+  <span class="gene" data-name="KRT81">KRT81</span>
+  <span class="gene" data-name="KRT83">KRT83</span>
+  <span class="gene" data-name="KRT86">KRT86</span>
+  <span class="gene" data-name="L1CAM">L1CAM</span>
+  <span class="gene" data-name="L2HGDH">L2HGDH</span>
+  <span class="gene" data-name="LAMA2">LAMA2</span>
+  <span class="gene" data-name="LAMA3">LAMA3</span>
+  <span class="gene" data-name="LAMB3">LAMB3</span>
+  <span class="gene" data-name="LAMC2">LAMC2</span>
+  <span class="gene" data-name="lamin A/C">LMNA</span>
+  <span class="gene" data-name="lamin B1">LMNB1</span>
+  <span class="gene" data-name="LAMP2">LAMP2</span>
+  <span class="gene" data-name="LARGE1">LARGE1</span>
+  <span class="gene" data-name="LARS2">LARS2</span>
+  <span class="gene" data-name="LBR">LBR</span>
+  <span class="gene" data-name="LCAT">LCAT</span>
+  <span class="gene" data-name="LCT">LCT</span>
+  <span class="gene" data-name="LDB3">LDB3</span>
+  <span class="gene" data-name="LDHA">LDHA</span>
+  <span class="gene" data-name="LDHB">LDHB</span>
+  <span class="gene" data-name="LDLR">LDLR</span>
+  <span class="gene" data-name="LDLRAP1">LDLRAP1</span>
+  <span class="gene" data-name="LEMD3">LEMD3</span>
+  <span class="gene" data-name="leptin receptor">LEPR</span>
+  <span class="gene" data-name="leptin">LEP</span>
+  <span class="gene" data-name="LETM1">LETM1</span>
+  <span class="gene" data-name="LGI1">LGI1</span>
+  <span class="gene" data-name="LHCGR">LHCGR</span>
+  <span class="gene" data-name="LHX1">LHX1</span>
+  <span class="gene" data-name="LIFR">LIFR</span>
+  <span class="gene" data-name="LIMK1">LIMK1</span>
+  <span class="gene" data-name="LIPA">LIPA</span>
+  <span class="gene" data-name="LIPC">LIPC</span>
+  <span class="gene" data-name="LIPH">LIPH</span>
+  <span class="gene" data-name="LMBRD1">LMBRD1</span>
+  <span class="gene" data-name="LMX1B">LMX1B</span>
+  <span class="gene" data-name="LORICRIN">LORICRIN</span>
+  <span class="gene" data-name="low density lipoprotein receptor-related protein 2">LRP2</span>
+  <span class="gene" data-name="LPAR6">LPAR6</span>
+  <span class="gene" data-name="LPIN2">LPIN2</span>
+  <span class="gene" data-name="LPL">LPL</span>
+  <span class="gene" data-name="LRP5">LRP5</span>
+  <span class="gene" data-name="LRRK2">LRRK2</span>
+  <span class="gene" data-name="LSM11">LSM11</span>
+  <span class="gene" data-name="LTBP4">LTBP4</span>
+  <span class="gene" data-name="LYST">LYST</span>
+  <span class="gene" data-name="LZTR1">LZTR1</span>
+  <span class="gene" data-name="macrophage migration inhibitory factor">MIF</span>
+  <span class="gene" data-name="MAGT1">MAGT1</span>
+  <span class="gene" data-name="MAN2B1">MAN2B1</span>
+  <span class="gene" data-name="MANBA">MANBA</span>
+  <span class="gene" data-name="MAOA">MAOA</span>
+  <span class="gene" data-name="MAP2K1">MAP2K1</span>
+  <span class="gene" data-name="MAP2K2">MAP2K2</span>
+  <span class="gene" data-name="MAP3K1">MAP3K1</span>
+  <span class="gene" data-name="MASP1">MASP1</span>
+  <span class="gene" data-name="MAT1A">MAT1A</span>
+  <span class="gene" data-name="MATN3">MATN3</span>
+  <span class="gene" data-name="MATR3">MATR3</span>
+  <span class="gene" data-name="MAX dimerization protein 1">MXD1</span>
+  <span class="gene" data-name="MAX interactor 1, dimerization protein">MXI1</span>
+  <span class="gene" data-name="MBD5">MBD5</span>
+  <span class="gene" data-name="MBL2">MBL2</span>
+  <span class="gene" data-name="MC1R">MC1R</span>
+  <span class="gene" data-name="MC2R">MC2R</span>
+  <span class="gene" data-name="MCCC1">MCCC1</span>
+  <span class="gene" data-name="MCCC2">MCCC2</span>
+  <span class="gene" data-name="MCEE">MCEE</span>
+  <span class="gene" data-name="MCM6">MCM6</span>
+  <span class="gene" data-name="MCOLN1">MCOLN1</span>
+  <span class="gene" data-name="MDM2 proto-oncogene, E3 ubiquitin protein ligase">MDM2</span>
+  <span class="gene" data-name="mechanistic target of rapamycin (serine/threonine kinase)">MTOR</span>
+  <span class="gene" data-name="MECP2">MECP2</span>
+  <span class="gene" data-name="MED12">MED12</span>
+  <span class="gene" data-name="MED13L">MED13L</span>
+  <span class="gene" data-name="mediator complex subunit 1">MED1</span>
+  <span class="gene" data-name="MEFV">MEFV</span>
+  <span class="gene" data-name="MEGF8">MEGF8</span>
+  <span class="gene" data-name="MEN1">MEN1</span>
+  <span class="gene" data-name="MEOX1">MEOX1</span>
+  <span class="gene" data-name="MESP2">MESP2</span>
+  <span class="gene" data-name="metallothionein 1E">MT1E</span>
+  <span class="gene" data-name="methionine sulfoxide reductase A">MSRA</span>
+  <span class="gene" data-name="MFN2">MFN2</span>
+  <span class="gene" data-name="MFSD8">MFSD8</span>
+  <span class="gene" data-name="microtubule-associated protein tau">MAPT</span>
+  <span class="gene" data-name="MID1">MID1</span>
+  <span class="gene" data-name="MIR145">MIR145</span>
+  <span class="gene" data-name="MIR146A">MIR146A</span>
+  <span class="gene" data-name="MIR17HG">MIR17HG</span>
+  <span class="gene" data-name="MITF">MITF</span>
+  <span class="gene" data-name="mitochondrially encoded cytochrome c oxidase I">MT-CO1</span>
+  <span class="gene" data-name="mitogen-activated protein kinase 14">MAPK14</span>
+  <span class="gene" data-name="mitogen-activated protein kinase 3">MAPK3</span>
+  <span class="gene" data-name="mitogen-activated protein kinase 8">MAPK8</span>
+  <span class="gene" data-name="mitogen-activated protein kinase 9">MAPK9</span>
+  <span class="gene" data-name="mitogen-activated protein kinase kinase kinase 5">MAP3K5</span>
+  <span class="gene" data-name="MKKS">MKKS</span>
+  <span class="gene" data-name="MKRN3">MKRN3</span>
+  <span class="gene" data-name="MLC1">MLC1</span>
+  <span class="gene" data-name="MLPH">MLPH</span>
+  <span class="gene" data-name="MLYCD">MLYCD</span>
+  <span class="gene" data-name="MMAA">MMAA</span>
+  <span class="gene" data-name="MMAB">MMAB</span>
+  <span class="gene" data-name="MMACHC">MMACHC</span>
+  <span class="gene" data-name="MMADHC">MMADHC</span>
+  <span class="gene" data-name="MMP14">MMP14</span>
+  <span class="gene" data-name="MMP2">MMP2</span>
+  <span class="gene" data-name="MMP20">MMP20</span>
+  <span class="gene" data-name="MMUT">MMUT</span>
+  <span class="gene" data-name="MN1">MN1</span>
+  <span class="gene" data-name="MOCOS">MOCOS</span>
+  <span class="gene" data-name="MOCS1">MOCS1</span>
+  <span class="gene" data-name="MOCS2">MOCS2</span>
+  <span class="gene" data-name="MPL">MPL</span>
+  <span class="gene" data-name="MPLKIP">MPLKIP</span>
+  <span class="gene" data-name="MPV17">MPV17</span>
+  <span class="gene" data-name="MPZ">MPZ</span>
+  <span class="gene" data-name="MRAP">MRAP</span>
+  <span class="gene" data-name="MSH2">MSH2</span>
+  <span class="gene" data-name="MSH6">MSH6</span>
+  <span class="gene" data-name="MSTN">MSTN</span>
+  <span class="gene" data-name="MSX1">MSX1</span>
+  <span class="gene" data-name="MSX2">MSX2</span>
+  <span class="gene" data-name="MT-ATP6">MT-ATP6</span>
+  <span class="gene" data-name="MT-CYB">MT-CYB</span>
+  <span class="gene" data-name="MT-ND1">MT-ND1</span>
+  <span class="gene" data-name="MT-ND4">MT-ND4</span>
+  <span class="gene" data-name="MT-ND4L">MT-ND4L</span>
+  <span class="gene" data-name="MT-ND5">MT-ND5</span>
+  <span class="gene" data-name="MT-ND6">MT-ND6</span>
+  <span class="gene" data-name="MT-TE">MT-TE</span>
+  <span class="gene" data-name="MT-TH">MT-TH</span>
+  <span class="gene" data-name="MT-TK">MT-TK</span>
+  <span class="gene" data-name="MT-TL1">MT-TL1</span>
+  <span class="gene" data-name="MT-TS1">MT-TS1</span>
+  <span class="gene" data-name="MT-TV">MT-TV</span>
+  <span class="gene" data-name="MTHFR">MTHFR</span>
+  <span class="gene" data-name="MTM1">MTM1</span>
+  <span class="gene" data-name="MTR">MTR</span>
+  <span class="gene" data-name="MTRR">MTRR</span>
+  <span class="gene" data-name="MTTP">MTTP</span>
+  <span class="gene" data-name="MUC1">MUC1</span>
+  <span class="gene" data-name="mutL homolog 1">MLH1</span>
+  <span class="gene" data-name="MUTYH">MUTYH</span>
+  <span class="gene" data-name="MVK">MVK</span>
+  <span class="gene" data-name="MYBPC1">MYBPC1</span>
+  <span class="gene" data-name="MYBPC3">MYBPC3</span>
+  <span class="gene" data-name="MYC associated factor X">MAX</span>
+  <span class="gene" data-name="MYCN">MYCN</span>
+  <span class="gene" data-name="MYD88">MYD88</span>
+  <span class="gene" data-name="MYH11">MYH11</span>
+  <span class="gene" data-name="MYH3">MYH3</span>
+  <span class="gene" data-name="MYH6">MYH6</span>
+  <span class="gene" data-name="MYH7">MYH7</span>
+  <span class="gene" data-name="MYH9">MYH9</span>
+  <span class="gene" data-name="MYO5A">MYO5A</span>
+  <span class="gene" data-name="MYO5B">MYO5B</span>
+  <span class="gene" data-name="MYO7A">MYO7A</span>
+  <span class="gene" data-name="MYOC">MYOC</span>
+  <span class="gene" data-name="MYOT">MYOT</span>
+  <span class="gene" data-name="NAGA">NAGA</span>
+  <span class="gene" data-name="NAGLU">NAGLU</span>
+  <span class="gene" data-name="NAGS">NAGS</span>
+  <span class="gene" data-name="NBEAL2">NBEAL2</span>
+  <span class="gene" data-name="NCF1">NCF1</span>
+  <span class="gene" data-name="NCF2">NCF2</span>
+  <span class="gene" data-name="NCF4">NCF4</span>
+  <span class="gene" data-name="NCSTN">NCSTN</span>
+  <span class="gene" data-name="NDP">NDP</span>
+  <span class="gene" data-name="NEB">NEB</span>
+  <span class="gene" data-name="nerve growth factor (beta polypeptide)">NGF</span>
+  <span class="gene" data-name="nerve growth factor receptor">NGFR</span>
+  <span class="gene" data-name="NEU1">NEU1</span>
+  <span class="gene" data-name="neuregulin 1">NRG1</span>
+  <span class="gene" data-name="NF1">NF1</span>
+  <span class="gene" data-name="NF2">NF2</span>
+  <span class="gene" data-name="NFU1">NFU1</span>
+  <span class="gene" data-name="NGLY1">NGLY1</span>
+  <span class="gene" data-name="NHLRC1">NHLRC1</span>
+  <span class="gene" data-name="nibrin">NBN</span>
+  <span class="gene" data-name="NIPBL">NIPBL</span>
+  <span class="gene" data-name="NKX2-1">NKX2-1</span>
+  <span class="gene" data-name="NLRP1">NLRP1</span>
+  <span class="gene" data-name="NLRP12">NLRP12</span>
+  <span class="gene" data-name="NLRP3">NLRP3</span>
+  <span class="gene" data-name="NLRP7">NLRP7</span>
+  <span class="gene" data-name="NNT">NNT</span>
+  <span class="gene" data-name="NOD2">NOD2</span>
+  <span class="gene" data-name="noggin">NOG</span>
+  <span class="gene" data-name="NOP56">NOP56</span>
+  <span class="gene" data-name="NOTCH1">NOTCH1</span>
+  <span class="gene" data-name="NOTCH2">NOTCH2</span>
+  <span class="gene" data-name="NOTCH3">NOTCH3</span>
+  <span class="gene" data-name="NPC1">NPC1</span>
+  <span class="gene" data-name="NPC2">NPC2</span>
+  <span class="gene" data-name="NPHP1">NPHP1</span>
+  <span class="gene" data-name="NPHS1">NPHS1</span>
+  <span class="gene" data-name="NPHS2">NPHS2</span>
+  <span class="gene" data-name="NPM1">NPM1</span>
+  <span class="gene" data-name="NPRL2">NPRL2</span>
+  <span class="gene" data-name="NPRL3">NPRL3</span>
+  <span class="gene" data-name="NR0B1">NR0B1</span>
+  <span class="gene" data-name="NR3C2">NR3C2</span>
+  <span class="gene" data-name="NR5A1">NR5A1</span>
+  <span class="gene" data-name="NRAS">NRAS</span>
+  <span class="gene" data-name="NSD1">NSD1</span>
+  <span class="gene" data-name="NSD2">NSD2</span>
+  <span class="gene" data-name="NSDHL">NSDHL</span>
+  <span class="gene" data-name="NTN1">NTN1</span>
+  <span class="gene" data-name="NTRK1">NTRK1</span>
+  <span class="gene" data-name="nuclear factor of kappa light polypeptide gene enhancer in B-cells 1">NFKB1</span>
+  <span class="gene" data-name="nuclear factor of kappa light polypeptide gene enhancer in B-cells 2">NFKB2</span>
+  <span class="gene" data-name="nuclear factor of kappa light polypeptide gene enhancer in B-cells inhibitor, alpha">NFKBIA</span>
+  <span class="gene" data-name="nuclear factor, erythroid 2-like 1">NFE2L1</span>
+  <span class="gene" data-name="nuclear factor, erythroid 2-like 2">NFE2L2</span>
+  <span class="gene" data-name="nuclear receptor corepressor 1">NCOR1</span>
+  <span class="gene" data-name="nuclear receptor corepressor 2">NCOR2</span>
+  <span class="gene" data-name="nuclear receptor subfamily 3, group C, member 1 (glucocorticoid receptor)">NR3C1</span>
+  <span class="gene" data-name="nudix (nucleoside diphosphate linked moiety X)-type motif 1">NUDT1</span>
+  <span class="gene" data-name="NYX">NYX</span>
+  <span class="gene" data-name="OAT">OAT</span>
+  <span class="gene" data-name="OBSL1">OBSL1</span>
+  <span class="gene" data-name="OCA2">OCA2</span>
+  <span class="gene" data-name="OCRL">OCRL</span>
+  <span class="gene" data-name="OFD1">OFD1</span>
+  <span class="gene" data-name="OPA1">OPA1</span>
+  <span class="gene" data-name="OPA3">OPA3</span>
+  <span class="gene" data-name="OPN1LW">OPN1LW</span>
+  <span class="gene" data-name="OPN1MW">OPN1MW</span>
+  <span class="gene" data-name="OPN1SW">OPN1SW</span>
+  <span class="gene" data-name="OPRM1">OPRM1</span>
+  <span class="gene" data-name="ORC1">ORC1</span>
+  <span class="gene" data-name="ORC4">ORC4</span>
+  <span class="gene" data-name="ORC6">ORC6</span>
+  <span class="gene" data-name="OSMR">OSMR</span>
+  <span class="gene" data-name="OTC">OTC</span>
+  <span class="gene" data-name="OTULIN">OTULIN</span>
+  <span class="gene" data-name="OTX2">OTX2</span>
+  <span class="gene" data-name="OXCT1">OXCT1</span>
+  <span class="gene" data-name="PABPN1">PABPN1</span>
+  <span class="gene" data-name="PACS1">PACS1</span>
+  <span class="gene" data-name="PADI3">PADI3</span>
+  <span class="gene" data-name="PAFAH1B1">PAFAH1B1</span>
+  <span class="gene" data-name="PAH">PAH</span>
+  <span class="gene" data-name="PANK2">PANK2</span>
+  <span class="gene" data-name="paraoxonase 1">PON1</span>
+  <span class="gene" data-name="PARK7">PARK7</span>
+  <span class="gene" data-name="PAX2">PAX2</span>
+  <span class="gene" data-name="PAX3">PAX3</span>
+  <span class="gene" data-name="PAX6">PAX6</span>
+  <span class="gene" data-name="PAX8">PAX8</span>
+  <span class="gene" data-name="PC">PC</span>
+  <span class="gene" data-name="PCBD1">PCBD1</span>
+  <span class="gene" data-name="PCCA">PCCA</span>
+  <span class="gene" data-name="PCCB">PCCB</span>
+  <span class="gene" data-name="PCNT">PCNT</span>
+  <span class="gene" data-name="PCSK9">PCSK9</span>
+  <span class="gene" data-name="PDCD10">PDCD10</span>
+  <span class="gene" data-name="PDE6B">PDE6B</span>
+  <span class="gene" data-name="PDE6C">PDE6C</span>
+  <span class="gene" data-name="PDE6H">PDE6H</span>
+  <span class="gene" data-name="PDHA1">PDHA1</span>
+  <span class="gene" data-name="PDHB">PDHB</span>
+  <span class="gene" data-name="PDHX">PDHX</span>
+  <span class="gene" data-name="PDP1">PDP1</span>
+  <span class="gene" data-name="PEPD">PEPD</span>
+  <span class="gene" data-name="peptidylprolyl cis/trans isomerase, NIMA-interacting 1">PIN1</span>
+  <span class="gene" data-name="peroxiredoxin 1">PRDX1</span>
+  <span class="gene" data-name="peroxisomal biogenesis factor 5">PEX5</span>
+  <span class="gene" data-name="peroxisome proliferator-activated receptor alpha">PPARA</span>
+  <span class="gene" data-name="peroxisome proliferator-activated receptor gamma, coactivator 1 alpha">PPARGC1A</span>
+  <span class="gene" data-name="peroxisome proliferator-activated receptor gamma">PPARG</span>
+  <span class="gene" data-name="PEX1">PEX1</span>
+  <span class="gene" data-name="PEX7">PEX7</span>
+  <span class="gene" data-name="PFKM">PFKM</span>
+  <span class="gene" data-name="PGAM2">PGAM2</span>
+  <span class="gene" data-name="PGAP2">PGAP2</span>
+  <span class="gene" data-name="PGK1">PGK1</span>
+  <span class="gene" data-name="PGM3">PGM3</span>
+  <span class="gene" data-name="PHEX">PHEX</span>
+  <span class="gene" data-name="PHF21A">PHF21A</span>
+  <span class="gene" data-name="PHF8">PHF8</span>
+  <span class="gene" data-name="PHGDH">PHGDH</span>
+  <span class="gene" data-name="PHKA1">PHKA1</span>
+  <span class="gene" data-name="PHKA2">PHKA2</span>
+  <span class="gene" data-name="PHKB">PHKB</span>
+  <span class="gene" data-name="PHKG2">PHKG2</span>
+  <span class="gene" data-name="phosphatase and tensin homolog">PTEN</span>
+  <span class="gene" data-name="phosphatidylinositol-4,5-bisphosphate 3-kinase, catalytic subunit alpha">PIK3CA</span>
+  <span class="gene" data-name="phosphatidylinositol-4,5-bisphosphate 3-kinase, catalytic subunit beta">PIK3CB</span>
+  <span class="gene" data-name="phosphoenolpyruvate carboxykinase 1 (soluble)">PCK1</span>
+  <span class="gene" data-name="phosphoinositide-3-kinase, regulatory subunit 1 (alpha)">PIK3R1</span>
+  <span class="gene" data-name="phospholipase C, gamma 2 (phosphatidylinositol-specific)">PLCG2</span>
+  <span class="gene" data-name="PHOX2A">PHOX2A</span>
+  <span class="gene" data-name="PHOX2B">PHOX2B</span>
+  <span class="gene" data-name="PHYH">PHYH</span>
+  <span class="gene" data-name="PIGA">PIGA</span>
+  <span class="gene" data-name="PIGN">PIGN</span>
+  <span class="gene" data-name="PIGO">PIGO</span>
+  <span class="gene" data-name="PIGT">PIGT</span>
+  <span class="gene" data-name="PIGV">PIGV</span>
+  <span class="gene" data-name="PIK3CD">PIK3CD</span>
+  <span class="gene" data-name="PIK3R2">PIK3R2</span>
+  <span class="gene" data-name="PINK1">PINK1</span>
+  <span class="gene" data-name="PITX1">PITX1</span>
+  <span class="gene" data-name="PITX2">PITX2</span>
+  <span class="gene" data-name="PKD1">PKD1</span>
+  <span class="gene" data-name="PKD2">PKD2</span>
+  <span class="gene" data-name="PKHD1">PKHD1</span>
+  <span class="gene" data-name="PKLR">PKLR</span>
+  <span class="gene" data-name="PKP2">PKP2</span>
+  <span class="gene" data-name="PLA2G6">PLA2G6</span>
+  <span class="gene" data-name="PLAGL1">PLAGL1</span>
+  <span class="gene" data-name="plasminogen activator, urokinase">PLAU</span>
+  <span class="gene" data-name="platelet-derived growth factor beta polypeptide">PDGFB</span>
+  <span class="gene" data-name="platelet-derived growth factor receptor, alpha polypeptide">PDGFRA</span>
+  <span class="gene" data-name="platelet-derived growth factor receptor, beta polypeptide">PDGFRB</span>
+  <span class="gene" data-name="PLCB4">PLCB4</span>
+  <span class="gene" data-name="PLEC">PLEC</span>
+  <span class="gene" data-name="PLG">PLG</span>
+  <span class="gene" data-name="PLOD1">PLOD1</span>
+  <span class="gene" data-name="PLP1">PLP1</span>
+  <span class="gene" data-name="PMM2">PMM2</span>
+  <span class="gene" data-name="PMP22">PMP22</span>
+  <span class="gene" data-name="PMS2">PMS2</span>
+  <span class="gene" data-name="PNKD">PNKD</span>
+  <span class="gene" data-name="PNKP">PNKP</span>
+  <span class="gene" data-name="PNP">PNP</span>
+  <span class="gene" data-name="PNPLA2">PNPLA2</span>
+  <span class="gene" data-name="PNPLA3">PNPLA3</span>
+  <span class="gene" data-name="PNPLA6">PNPLA6</span>
+  <span class="gene" data-name="PNPO">PNPO</span>
+  <span class="gene" data-name="POFUT1">POFUT1</span>
+  <span class="gene" data-name="POGLUT1">POGLUT1</span>
+  <span class="gene" data-name="POGZ">POGZ</span>
+  <span class="gene" data-name="POLH">POLH</span>
+  <span class="gene" data-name="POLR1C">POLR1C</span>
+  <span class="gene" data-name="POLR1D">POLR1D</span>
+  <span class="gene" data-name="POLR3A">POLR3A</span>
+  <span class="gene" data-name="POLR3B">POLR3B</span>
+  <span class="gene" data-name="poly (ADP-ribose) polymerase 1">PARP1</span>
+  <span class="gene" data-name="polymerase (DNA directed), alpha 1, catalytic subunit">POLA1</span>
+  <span class="gene" data-name="polymerase (DNA directed), beta">POLB</span>
+  <span class="gene" data-name="polymerase (DNA directed), delta 1, catalytic subunit">POLD1</span>
+  <span class="gene" data-name="polymerase (DNA directed), gamma">POLG</span>
+  <span class="gene" data-name="POMC">POMC</span>
+  <span class="gene" data-name="POMT1">POMT1</span>
+  <span class="gene" data-name="POMT2">POMT2</span>
+  <span class="gene" data-name="POR">POR</span>
+  <span class="gene" data-name="PORCN">PORCN</span>
+  <span class="gene" data-name="potassium channel, voltage gated shaker related subfamily A, member 3">KCNA3</span>
+  <span class="gene" data-name="POU class 1 homeobox 1">POU1F1</span>
+  <span class="gene" data-name="POU3F4">POU3F4</span>
+  <span class="gene" data-name="PPOX">PPOX</span>
+  <span class="gene" data-name="PPP2R5D">PPP2R5D</span>
+  <span class="gene" data-name="PPT1">PPT1</span>
+  <span class="gene" data-name="PQBP1">PQBP1</span>
+  <span class="gene" data-name="pregnancy-associated plasma protein A, pappalysin 1">PAPPA</span>
+  <span class="gene" data-name="presenilin 1">PSEN1</span>
+  <span class="gene" data-name="PRF1">PRF1</span>
+  <span class="gene" data-name="PRICKLE1">PRICKLE1</span>
+  <span class="gene" data-name="PRKAG2">PRKAG2</span>
+  <span class="gene" data-name="PRKAR1A">PRKAR1A</span>
+  <span class="gene" data-name="PRKN">PRKN</span>
+  <span class="gene" data-name="PRKRA">PRKRA</span>
+  <span class="gene" data-name="PRNP">PRNP</span>
+  <span class="gene" data-name="pro-melanin-concentrating hormone">PMCH</span>
+  <span class="gene" data-name="PROC">PROC</span>
+  <span class="gene" data-name="PRODH">PRODH</span>
+  <span class="gene" data-name="PROK2">PROK2</span>
+  <span class="gene" data-name="PROKR2">PROKR2</span>
+  <span class="gene" data-name="proliferating cell nuclear antigen">PCNA</span>
+  <span class="gene" data-name="promyelocytic leukemia">PML</span>
+  <span class="gene" data-name="PROP paired-like homeobox 1">PROP1</span>
+  <span class="gene" data-name="PROS1">PROS1</span>
+  <span class="gene" data-name="prostaglandin-endoperoxide synthase 2">PTGS2</span>
+  <span class="gene" data-name="protein kinase C, alpha">PRKCA</span>
+  <span class="gene" data-name="protein kinase C, delta">PRKCD</span>
+  <span class="gene" data-name="protein kinase, DNA-activated, catalytic polypeptide">PRKDC</span>
+  <span class="gene" data-name="protein phosphatase 1, catalytic subunit, alpha isozyme">PPP1CA</span>
+  <span class="gene" data-name="protein phosphatase, Mg2+/Mn2+ dependent, 1D">PPM1D</span>
+  <span class="gene" data-name="protein tyrosine kinase 2 beta">PTK2B</span>
+  <span class="gene" data-name="protein tyrosine kinase 2">PTK2</span>
+  <span class="gene" data-name="protein tyrosine phosphatase, non-receptor type 1">PTPN1</span>
+  <span class="gene" data-name="protein tyrosine phosphatase, non-receptor type 11">PTPN11</span>
+  <span class="gene" data-name="protein-L-isoaspartate (D-aspartate) O-methyltransferase">PCMT1</span>
+  <span class="gene" data-name="PRPH2">PRPH2</span>
+  <span class="gene" data-name="PRPS1">PRPS1</span>
+  <span class="gene" data-name="PRRT2">PRRT2</span>
+  <span class="gene" data-name="PSAP">PSAP</span>
+  <span class="gene" data-name="PSEN2">PSEN2</span>
+  <span class="gene" data-name="PSENEN">PSENEN</span>
+  <span class="gene" data-name="PSMB8">PSMB8</span>
+  <span class="gene" data-name="PTCH1">PTCH1</span>
+  <span class="gene" data-name="PTPN22">PTPN22</span>
+  <span class="gene" data-name="PTS">PTS</span>
+  <span class="gene" data-name="PURA">PURA</span>
+  <span class="gene" data-name="PYGL">PYGL</span>
+  <span class="gene" data-name="PYGM">PYGM</span>
+  <span class="gene" data-name="pyrroline-5-carboxylate reductase 1">PYCR1</span>
+  <span class="gene" data-name="QDPR">QDPR</span>
+  <span class="gene" data-name="RAB18">RAB18</span>
+  <span class="gene" data-name="RAB23">RAB23</span>
+  <span class="gene" data-name="RAB27A">RAB27A</span>
+  <span class="gene" data-name="RAB3GAP1">RAB3GAP1</span>
+  <span class="gene" data-name="RAB3GAP2">RAB3GAP2</span>
+  <span class="gene" data-name="RACGAP1">RACGAP1</span>
+  <span class="gene" data-name="RAD21">RAD21</span>
+  <span class="gene" data-name="RAD51 recombinase">RAD51</span>
+  <span class="gene" data-name="RAD52 homolog, DNA repair protein">RAD52</span>
+  <span class="gene" data-name="RAF1">RAF1</span>
+  <span class="gene" data-name="RAG1">RAG1</span>
+  <span class="gene" data-name="RAG2">RAG2</span>
+  <span class="gene" data-name="RAI1">RAI1</span>
+  <span class="gene" data-name="RANBP2">RANBP2</span>
+  <span class="gene" data-name="RAPSN">RAPSN</span>
+  <span class="gene" data-name="RARA">RARA</span>
+  <span class="gene" data-name="RARS2">RARS2</span>
+  <span class="gene" data-name="RASA1">RASA1</span>
+  <span class="gene" data-name="RBM8A">RBM8A</span>
+  <span class="gene" data-name="RBPJ">RBPJ</span>
+  <span class="gene" data-name="RDH5">RDH5</span>
+  <span class="gene" data-name="RecQ helicase-like 4">RECQL4</span>
+  <span class="gene" data-name="REEP1">REEP1</span>
+  <span class="gene" data-name="regucalcin">RGN</span>
+  <span class="gene" data-name="RELN">RELN</span>
+  <span class="gene" data-name="REN">REN</span>
+  <span class="gene" data-name="replication protein A1, 70kDa">RPA1</span>
+  <span class="gene" data-name="RERE">RERE</span>
+  <span class="gene" data-name="ret proto-oncogene">RET</span>
+  <span class="gene" data-name="retinoblastoma 1">RB1</span>
+  <span class="gene" data-name="RETREG1">RETREG1</span>
+  <span class="gene" data-name="RFX5">RFX5</span>
+  <span class="gene" data-name="RFXANK">RFXANK</span>
+  <span class="gene" data-name="RFXAP">RFXAP</span>
+  <span class="gene" data-name="RGS9">RGS9</span>
+  <span class="gene" data-name="RGS9BP">RGS9BP</span>
+  <span class="gene" data-name="Rho GTPase activating protein 1">ARHGAP1</span>
+  <span class="gene" data-name="RHO">RHO</span>
+  <span class="gene" data-name="ribonucleic acid export 1">RAE1</span>
+  <span class="gene" data-name="RIT1">RIT1</span>
+  <span class="gene" data-name="RMRP">RMRP</span>
+  <span class="gene" data-name="RNASEH2A">RNASEH2A</span>
+  <span class="gene" data-name="RNASEH2B">RNASEH2B</span>
+  <span class="gene" data-name="RNASEH2C">RNASEH2C</span>
+  <span class="gene" data-name="RNASET2">RNASET2</span>
+  <span class="gene" data-name="RNF213">RNF213</span>
+  <span class="gene" data-name="RNF216">RNF216</span>
+  <span class="gene" data-name="RNU7-1">RNU7-1</span>
+  <span class="gene" data-name="ROBO3">ROBO3</span>
+  <span class="gene" data-name="ROR2">ROR2</span>
+  <span class="gene" data-name="RP2">RP2</span>
+  <span class="gene" data-name="RPE65">RPE65</span>
+  <span class="gene" data-name="RPGR">RPGR</span>
+  <span class="gene" data-name="RPL11">RPL11</span>
+  <span class="gene" data-name="RPL35A">RPL35A</span>
+  <span class="gene" data-name="RPL5">RPL5</span>
+  <span class="gene" data-name="RPS10">RPS10</span>
+  <span class="gene" data-name="RPS14">RPS14</span>
+  <span class="gene" data-name="RPS17">RPS17</span>
+  <span class="gene" data-name="RPS19">RPS19</span>
+  <span class="gene" data-name="RPS24">RPS24</span>
+  <span class="gene" data-name="RPS26">RPS26</span>
+  <span class="gene" data-name="RPS6KA3">RPS6KA3</span>
+  <span class="gene" data-name="RPSA">RPSA</span>
+  <span class="gene" data-name="RPTOR independent companion of MTOR, complex 2">RICTOR</span>
+  <span class="gene" data-name="RRM2B">RRM2B</span>
+  <span class="gene" data-name="RS1">RS1</span>
+  <span class="gene" data-name="RSPO2">RSPO2</span>
+  <span class="gene" data-name="RSPO4">RSPO4</span>
+  <span class="gene" data-name="RUNX1">RUNX1</span>
+  <span class="gene" data-name="RUNX1T1">RUNX1T1</span>
+  <span class="gene" data-name="RUNX2">RUNX2</span>
+  <span class="gene" data-name="RYR1">RYR1</span>
+  <span class="gene" data-name="RYR2">RYR2</span>
+  <span class="gene" data-name="S100 calcium binding protein B">S100B</span>
+  <span class="gene" data-name="SAA1">SAA1</span>
+  <span class="gene" data-name="SACS">SACS</span>
+  <span class="gene" data-name="Sad1 and UNC84 domain containing 1">SUN1</span>
+  <span class="gene" data-name="SALL1">SALL1</span>
+  <span class="gene" data-name="SALL4">SALL4</span>
+  <span class="gene" data-name="SAMD9L">SAMD9L</span>
+  <span class="gene" data-name="SAMHD1">SAMHD1</span>
+  <span class="gene" data-name="SAR1B">SAR1B</span>
+  <span class="gene" data-name="SATB2">SATB2</span>
+  <span class="gene" data-name="SBDS">SBDS</span>
+  <span class="gene" data-name="SCARB2">SCARB2</span>
+  <span class="gene" data-name="SCN10A">SCN10A</span>
+  <span class="gene" data-name="SCN1A">SCN1A</span>
+  <span class="gene" data-name="SCN2A">SCN2A</span>
+  <span class="gene" data-name="SCN4A">SCN4A</span>
+  <span class="gene" data-name="SCN5A">SCN5A</span>
+  <span class="gene" data-name="SCN8A">SCN8A</span>
+  <span class="gene" data-name="SCN9A">SCN9A</span>
+  <span class="gene" data-name="SCNN1A">SCNN1A</span>
+  <span class="gene" data-name="SCNN1B">SCNN1B</span>
+  <span class="gene" data-name="SCNN1G">SCNN1G</span>
+  <span class="gene" data-name="SDHA">SDHA</span>
+  <span class="gene" data-name="SDHAF2">SDHAF2</span>
+  <span class="gene" data-name="SDHB">SDHB</span>
+  <span class="gene" data-name="SDHD">SDHD</span>
+  <span class="gene" data-name="SEC23B">SEC23B</span>
+  <span class="gene" data-name="SELENON">SELENON</span>
+  <span class="gene" data-name="SEPSECS">SEPSECS</span>
+  <span class="gene" data-name="SEPTIN9">SEPTIN9</span>
+  <span class="gene" data-name="sequestosome 1">SQSTM1</span>
+  <span class="gene" data-name="SERAC1">SERAC1</span>
+  <span class="gene" data-name="serine/threonine kinase 11">STK11</span>
+  <span class="gene" data-name="serpin peptidase inhibitor, clade E, member 1">SERPINE1</span>
+  <span class="gene" data-name="SERPINA1">SERPINA1</span>
+  <span class="gene" data-name="SERPINA6">SERPINA6</span>
+  <span class="gene" data-name="SERPINA7">SERPINA7</span>
+  <span class="gene" data-name="SERPINC1">SERPINC1</span>
+  <span class="gene" data-name="SERPING1">SERPING1</span>
+  <span class="gene" data-name="SERPINI1">SERPINI1</span>
+  <span class="gene" data-name="SETBP1">SETBP1</span>
+  <span class="gene" data-name="SETX">SETX</span>
+  <span class="gene" data-name="SF3B4">SF3B4</span>
+  <span class="gene" data-name="SFRP4">SFRP4</span>
+  <span class="gene" data-name="SFTPB">SFTPB</span>
+  <span class="gene" data-name="SFTPC">SFTPC</span>
+  <span class="gene" data-name="SGCA">SGCA</span>
+  <span class="gene" data-name="SGCB">SGCB</span>
+  <span class="gene" data-name="SGCD">SGCD</span>
+  <span class="gene" data-name="SGCE">SGCE</span>
+  <span class="gene" data-name="SGCG">SGCG</span>
+  <span class="gene" data-name="SGO1">SGO1</span>
+  <span class="gene" data-name="SGSH">SGSH</span>
+  <span class="gene" data-name="SH2D1A">SH2D1A</span>
+  <span class="gene" data-name="SH3BP2">SH3BP2</span>
+  <span class="gene" data-name="SHANK3">SHANK3</span>
+  <span class="gene" data-name="SHC (Src homology 2 domain containing) transforming protein 1">SHC1</span>
+  <span class="gene" data-name="SHH">SHH</span>
+  <span class="gene" data-name="SHOX">SHOX</span>
+  <span class="gene" data-name="SI">SI</span>
+  <span class="gene" data-name="signal transducer and activator of transcription 3">STAT3</span>
+  <span class="gene" data-name="signal transducer and activator of transcription 5A">STAT5A</span>
+  <span class="gene" data-name="signal transducer and activator of transcription 5B">STAT5B</span>
+  <span class="gene" data-name="SIL1">SIL1</span>
+  <span class="gene" data-name="SIN3 transcription regulator family member A">SIN3A</span>
+  <span class="gene" data-name="sirtuin 1">SIRT1</span>
+  <span class="gene" data-name="sirtuin 3">SIRT3</span>
+  <span class="gene" data-name="sirtuin 6">SIRT6</span>
+  <span class="gene" data-name="sirtuin 7">SIRT7</span>
+  <span class="gene" data-name="SIX1">SIX1</span>
+  <span class="gene" data-name="SIX3">SIX3</span>
+  <span class="gene" data-name="SIX5">SIX5</span>
+  <span class="gene" data-name="SKI">SKI</span>
+  <span class="gene" data-name="SKIC2">SKIC2</span>
+  <span class="gene" data-name="SKIC3">SKIC3</span>
+  <span class="gene" data-name="SLC11A2">SLC11A2</span>
+  <span class="gene" data-name="SLC12A1">SLC12A1</span>
+  <span class="gene" data-name="SLC12A3">SLC12A3</span>
+  <span class="gene" data-name="SLC12A6">SLC12A6</span>
+  <span class="gene" data-name="SLC16A2">SLC16A2</span>
+  <span class="gene" data-name="SLC17A5">SLC17A5</span>
+  <span class="gene" data-name="SLC19A2">SLC19A2</span>
+  <span class="gene" data-name="SLC19A3">SLC19A3</span>
+  <span class="gene" data-name="SLC1A3">SLC1A3</span>
+  <span class="gene" data-name="SLC20A2">SLC20A2</span>
+  <span class="gene" data-name="SLC22A12">SLC22A12</span>
+  <span class="gene" data-name="SLC22A5">SLC22A5</span>
+  <span class="gene" data-name="SLC25A1">SLC25A1</span>
+  <span class="gene" data-name="SLC25A13">SLC25A13</span>
+  <span class="gene" data-name="SLC25A15">SLC25A15</span>
+  <span class="gene" data-name="SLC25A19">SLC25A19</span>
+  <span class="gene" data-name="SLC25A20">SLC25A20</span>
+  <span class="gene" data-name="SLC25A24">SLC25A24</span>
+  <span class="gene" data-name="SLC25A4">SLC25A4</span>
+  <span class="gene" data-name="SLC26A2">SLC26A2</span>
+  <span class="gene" data-name="SLC26A4">SLC26A4</span>
+  <span class="gene" data-name="SLC29A3">SLC29A3</span>
+  <span class="gene" data-name="SLC2A1">SLC2A1</span>
+  <span class="gene" data-name="SLC2A10">SLC2A10</span>
+  <span class="gene" data-name="SLC2A9">SLC2A9</span>
+  <span class="gene" data-name="SLC30A10">SLC30A10</span>
+  <span class="gene" data-name="SLC34A1">SLC34A1</span>
+  <span class="gene" data-name="SLC34A2">SLC34A2</span>
+  <span class="gene" data-name="SLC35A2">SLC35A2</span>
+  <span class="gene" data-name="SLC37A4">SLC37A4</span>
+  <span class="gene" data-name="SLC39A14">SLC39A14</span>
+  <span class="gene" data-name="SLC3A1">SLC3A1</span>
+  <span class="gene" data-name="SLC40A1">SLC40A1</span>
+  <span class="gene" data-name="SLC45A2">SLC45A2</span>
+  <span class="gene" data-name="SLC46A1">SLC46A1</span>
+  <span class="gene" data-name="SLC4A1">SLC4A1</span>
+  <span class="gene" data-name="SLC52A2">SLC52A2</span>
+  <span class="gene" data-name="SLC52A3">SLC52A3</span>
+  <span class="gene" data-name="SLC5A1">SLC5A1</span>
+  <span class="gene" data-name="SLC5A5">SLC5A5</span>
+  <span class="gene" data-name="SLC6A19">SLC6A19</span>
+  <span class="gene" data-name="SLC6A3">SLC6A3</span>
+  <span class="gene" data-name="SLC6A8">SLC6A8</span>
+  <span class="gene" data-name="SLC7A7">SLC7A7</span>
+  <span class="gene" data-name="SLC7A9">SLC7A9</span>
+  <span class="gene" data-name="SLC9A6">SLC9A6</span>
+  <span class="gene" data-name="SLCO1B1">SLCO1B1</span>
+  <span class="gene" data-name="SLCO1B3">SLCO1B3</span>
+  <span class="gene" data-name="SLITRK1">SLITRK1</span>
+  <span class="gene" data-name="SLITRK6">SLITRK6</span>
+  <span class="gene" data-name="SLURP1">SLURP1</span>
+  <span class="gene" data-name="SMAD3">SMAD3</span>
+  <span class="gene" data-name="SMAD4">SMAD4</span>
+  <span class="gene" data-name="small ubiquitin-like modifier 1">SUMO1</span>
+  <span class="gene" data-name="SMARCA2">SMARCA2</span>
+  <span class="gene" data-name="SMARCA4">SMARCA4</span>
+  <span class="gene" data-name="SMARCAD1">SMARCAD1</span>
+  <span class="gene" data-name="SMARCAL1">SMARCAL1</span>
+  <span class="gene" data-name="SMARCB1">SMARCB1</span>
+  <span class="gene" data-name="SMARCE1">SMARCE1</span>
+  <span class="gene" data-name="SMC1A">SMC1A</span>
+  <span class="gene" data-name="SMC3">SMC3</span>
+  <span class="gene" data-name="SMCHD1">SMCHD1</span>
+  <span class="gene" data-name="SMN1">SMN1</span>
+  <span class="gene" data-name="SMN2">SMN2</span>
+  <span class="gene" data-name="SMOC1">SMOC1</span>
+  <span class="gene" data-name="SMPD1">SMPD1</span>
+  <span class="gene" data-name="SMS">SMS</span>
+  <span class="gene" data-name="SNAI2">SNAI2</span>
+  <span class="gene" data-name="SNCA">SNCA</span>
+  <span class="gene" data-name="SNCB">SNCB</span>
+  <span class="gene" data-name="solute carrier family 13, member 1">SLC13A1</span>
+  <span class="gene" data-name="somatostatin receptor 3">SSTR3</span>
+  <span class="gene" data-name="somatostatin">SST</span>
+  <span class="gene" data-name="SOS1">SOS1</span>
+  <span class="gene" data-name="SOST">SOST</span>
+  <span class="gene" data-name="SOX10">SOX10</span>
+  <span class="gene" data-name="SOX11">SOX11</span>
+  <span class="gene" data-name="SOX2">SOX2</span>
+  <span class="gene" data-name="SOX9">SOX9</span>
+  <span class="gene" data-name="Sp1 transcription factor">SP1</span>
+  <span class="gene" data-name="SP110">SP110</span>
+  <span class="gene" data-name="SPART">SPART</span>
+  <span class="gene" data-name="SPAST">SPAST</span>
+  <span class="gene" data-name="SPECC1L">SPECC1L</span>
+  <span class="gene" data-name="SPG11">SPG11</span>
+  <span class="gene" data-name="SPG7">SPG7</span>
+  <span class="gene" data-name="SPINK5">SPINK5</span>
+  <span class="gene" data-name="SPR">SPR</span>
+  <span class="gene" data-name="SPRED1">SPRED1</span>
+  <span class="gene" data-name="SprT-like N-terminal domain">SPRTN</span>
+  <span class="gene" data-name="SPTLC1">SPTLC1</span>
+  <span class="gene" data-name="SRCAP">SRCAP</span>
+  <span class="gene" data-name="SRD5A2">SRD5A2</span>
+  <span class="gene" data-name="SRD5A3">SRD5A3</span>
+  <span class="gene" data-name="SRY">SRY</span>
+  <span class="gene" data-name="ST3GAL5">ST3GAL5</span>
+  <span class="gene" data-name="STAC3">STAC3</span>
+  <span class="gene" data-name="STAMBP">STAMBP</span>
+  <span class="gene" data-name="STAT1">STAT1</span>
+  <span class="gene" data-name="STAT4">STAT4</span>
+  <span class="gene" data-name="STIM1">STIM1</span>
+  <span class="gene" data-name="STING1">STING1</span>
+  <span class="gene" data-name="STIP1 homology and U-box containing protein 1, E3 ubiquitin protein ligase">STUB1</span>
+  <span class="gene" data-name="STRC">STRC</span>
+  <span class="gene" data-name="STXBP1">STXBP1</span>
+  <span class="gene" data-name="succinate dehydrogenase complex, subunit C, integral membrane protein, 15kDa">SDHC</span>
+  <span class="gene" data-name="SUCLA2">SUCLA2</span>
+  <span class="gene" data-name="SUCLG1">SUCLG1</span>
+  <span class="gene" data-name="SUMF1">SUMF1</span>
+  <span class="gene" data-name="SUOX">SUOX</span>
+  <span class="gene" data-name="superoxide dismutase 1, soluble">SOD1</span>
+  <span class="gene" data-name="superoxide dismutase 2, mitochondrial">SOD2</span>
+  <span class="gene" data-name="suppressor of cytokine signaling 2">SOCS2</span>
+  <span class="gene" data-name="SURF1">SURF1</span>
+  <span class="gene" data-name="SYNE1">SYNE1</span>
+  <span class="gene" data-name="SYNGAP1">SYNGAP1</span>
+  <span class="gene" data-name="synuclein, gamma (breast cancer-specific protein 1)">SNCG</span>
+  <span class="gene" data-name="TAF1 RNA polymerase II, TATA box binding protein-associated factor, 250kDa">TAF1</span>
+  <span class="gene" data-name="TAFAZZIN">TAFAZZIN</span>
+  <span class="gene" data-name="TAP1">TAP1</span>
+  <span class="gene" data-name="TAP2">TAP2</span>
+  <span class="gene" data-name="TARDBP">TARDBP</span>
+  <span class="gene" data-name="TAT">TAT</span>
+  <span class="gene" data-name="TATA box binding protein">TBP</span>
+  <span class="gene" data-name="TBC1D20">TBC1D20</span>
+  <span class="gene" data-name="TBC1D24">TBC1D24</span>
+  <span class="gene" data-name="TBX1">TBX1</span>
+  <span class="gene" data-name="TBX5">TBX5</span>
+  <span class="gene" data-name="TBXAS1">TBXAS1</span>
+  <span class="gene" data-name="TBXT">TBXT</span>
+  <span class="gene" data-name="TCF4">TCF4</span>
+  <span class="gene" data-name="TCHH">TCHH</span>
+  <span class="gene" data-name="TCIRG1">TCIRG1</span>
+  <span class="gene" data-name="TCN2">TCN2</span>
+  <span class="gene" data-name="TCOF1">TCOF1</span>
+  <span class="gene" data-name="TECPR2">TECPR2</span>
+  <span class="gene" data-name="TECTA">TECTA</span>
+  <span class="gene" data-name="TEK">TEK</span>
+  <span class="gene" data-name="telomerase reverse transcriptase">TERT</span>
+  <span class="gene" data-name="telomerase RNA component">TERC</span>
+  <span class="gene" data-name="telomeric repeat binding factor (NIMA-interacting) 1">TERF1</span>
+  <span class="gene" data-name="telomeric repeat binding factor 2">TERF2</span>
+  <span class="gene" data-name="TET2">TET2</span>
+  <span class="gene" data-name="TFAP2B">TFAP2B</span>
+  <span class="gene" data-name="TFR2">TFR2</span>
+  <span class="gene" data-name="TG">TG</span>
+  <span class="gene" data-name="TGFB2">TGFB2</span>
+  <span class="gene" data-name="TGFB3">TGFB3</span>
+  <span class="gene" data-name="TGFBI">TGFBI</span>
+  <span class="gene" data-name="TGFBR1">TGFBR1</span>
+  <span class="gene" data-name="TGFBR2">TGFBR2</span>
+  <span class="gene" data-name="TGIF1">TGIF1</span>
+  <span class="gene" data-name="TGM1">TGM1</span>
+  <span class="gene" data-name="TGM3">TGM3</span>
+  <span class="gene" data-name="TGM5">TGM5</span>
+  <span class="gene" data-name="TH">TH</span>
+  <span class="gene" data-name="THAP1">THAP1</span>
+  <span class="gene" data-name="thioredoxin">TXN</span>
+  <span class="gene" data-name="THPO">THPO</span>
+  <span class="gene" data-name="TIMM8A">TIMM8A</span>
+  <span class="gene" data-name="TINF2">TINF2</span>
+  <span class="gene" data-name="TK2">TK2</span>
+  <span class="gene" data-name="TMCO1">TMCO1</span>
+  <span class="gene" data-name="TMEM127">TMEM127</span>
+  <span class="gene" data-name="TMEM70">TMEM70</span>
+  <span class="gene" data-name="TMPRSS6">TMPRSS6</span>
+  <span class="gene" data-name="TNF receptor-associated protein 1">TRAP1</span>
+  <span class="gene" data-name="TNFRSF11A">TNFRSF11A</span>
+  <span class="gene" data-name="TNFRSF11B">TNFRSF11B</span>
+  <span class="gene" data-name="TNFRSF13B">TNFRSF13B</span>
+  <span class="gene" data-name="TNFRSF1A">TNFRSF1A</span>
+  <span class="gene" data-name="TNNI2">TNNI2</span>
+  <span class="gene" data-name="TNNI3">TNNI3</span>
+  <span class="gene" data-name="TNNT2">TNNT2</span>
+  <span class="gene" data-name="TNNT3">TNNT3</span>
+  <span class="gene" data-name="TNXB">TNXB</span>
+  <span class="gene" data-name="topoisomerase (DNA) I">TOP1</span>
+  <span class="gene" data-name="topoisomerase (DNA) II alpha">TOP2A</span>
+  <span class="gene" data-name="topoisomerase (DNA) II beta">TOP2B</span>
+  <span class="gene" data-name="topoisomerase (DNA) III beta">TOP3B</span>
+  <span class="gene" data-name="TOR1A">TOR1A</span>
+  <span class="gene" data-name="TPI1">TPI1</span>
+  <span class="gene" data-name="TPM2">TPM2</span>
+  <span class="gene" data-name="TPM3">TPM3</span>
+  <span class="gene" data-name="TPMT">TPMT</span>
+  <span class="gene" data-name="TPO">TPO</span>
+  <span class="gene" data-name="TPP1">TPP1</span>
+  <span class="gene" data-name="transcription factor 3">TCF3</span>
+  <span class="gene" data-name="transcription factor AP-2 alpha">TFAP2A</span>
+  <span class="gene" data-name="transcription factor Dp-1">TFDP1</span>
+  <span class="gene" data-name="transforming growth factor, beta 1">TGFB1</span>
+  <span class="gene" data-name="transient receptor potential cation channel subfamily V member 1">TRPV1</span>
+  <span class="gene" data-name="TRAPPC2">TRAPPC2</span>
+  <span class="gene" data-name="TREM2">TREM2</span>
+  <span class="gene" data-name="TREX1">TREX1</span>
+  <span class="gene" data-name="TRIP11">TRIP11</span>
+  <span class="gene" data-name="TRIP13">TRIP13</span>
+  <span class="gene" data-name="tripeptidyl peptidase II">TPP2</span>
+  <span class="gene" data-name="TRNT1">TRNT1</span>
+  <span class="gene" data-name="TRPM1">TRPM1</span>
+  <span class="gene" data-name="TRPM4">TRPM4</span>
+  <span class="gene" data-name="TRPM6">TRPM6</span>
+  <span class="gene" data-name="TRPS1">TRPS1</span>
+  <span class="gene" data-name="TRPV4">TRPV4</span>
+  <span class="gene" data-name="TSC1">TSC1</span>
+  <span class="gene" data-name="TSC2">TSC2</span>
+  <span class="gene" data-name="TSEN2">TSEN2</span>
+  <span class="gene" data-name="TSEN34">TSEN34</span>
+  <span class="gene" data-name="TSEN54">TSEN54</span>
+  <span class="gene" data-name="TSHB">TSHB</span>
+  <span class="gene" data-name="TSHR">TSHR</span>
+  <span class="gene" data-name="TSPYL1">TSPYL1</span>
+  <span class="gene" data-name="TTN">TTN</span>
+  <span class="gene" data-name="TTPA">TTPA</span>
+  <span class="gene" data-name="TTR">TTR</span>
+  <span class="gene" data-name="TUBA1A">TUBA1A</span>
+  <span class="gene" data-name="TUBB2B">TUBB2B</span>
+  <span class="gene" data-name="TUBB3">TUBB3</span>
+  <span class="gene" data-name="TUBB4A">TUBB4A</span>
+  <span class="gene" data-name="tumor necrosis factor">TNF</span>
+  <span class="gene" data-name="tumor protein p53 binding protein 1">TP53BP1</span>
+  <span class="gene" data-name="tumor protein p53">TP53</span>
+  <span class="gene" data-name="tumor protein p63">TP63</span>
+  <span class="gene" data-name="tumor protein p73">TP73</span>
+  <span class="gene" data-name="TWIST1">TWIST1</span>
+  <span class="gene" data-name="TWNK">TWNK</span>
+  <span class="gene" data-name="TXNL4A">TXNL4A</span>
+  <span class="gene" data-name="TYMP">TYMP</span>
+  <span class="gene" data-name="TYR">TYR</span>
+  <span class="gene" data-name="TYROBP">TYROBP</span>
+  <span class="gene" data-name="tyrosine 3-monooxygenase/tryptophan 5-monooxygenase activation protein, zeta">YWHAZ</span>
+  <span class="gene" data-name="TYRP1">TYRP1</span>
+  <span class="gene" data-name="UBA1">UBA1</span>
+  <span class="gene" data-name="UBE3A">UBE3A</span>
+  <span class="gene" data-name="UBE3B">UBE3B</span>
+  <span class="gene" data-name="ubiquitin B">UBB</span>
+  <span class="gene" data-name="ubiquitin carboxyl-terminal esterase L1">UCHL1</span>
+  <span class="gene" data-name="ubiquitin-conjugating enzyme E2I">UBE2I</span>
+  <span class="gene" data-name="UGT1A1">UGT1A1</span>
+  <span class="gene" data-name="UMOD">UMOD</span>
+  <span class="gene" data-name="UNC13D">UNC13D</span>
+  <span class="gene" data-name="UNC80">UNC80</span>
+  <span class="gene" data-name="uncoupling protein 1 (mitochondrial, proton carrier)">UCP1</span>
+  <span class="gene" data-name="uncoupling protein 2 (mitochondrial, proton carrier)">UCP2</span>
+  <span class="gene" data-name="uncoupling protein 3 (mitochondrial, proton carrier)">UCP3</span>
+  <span class="gene" data-name="UPB1">UPB1</span>
+  <span class="gene" data-name="UROD">UROD</span>
+  <span class="gene" data-name="UROS">UROS</span>
+  <span class="gene" data-name="USB1">USB1</span>
+  <span class="gene" data-name="USH2A">USH2A</span>
+  <span class="gene" data-name="UTP4">UTP4</span>
+  <span class="gene" data-name="UVSSA">UVSSA</span>
+  <span class="gene" data-name="v-akt murine thymoma viral oncogene homolog 1">AKT1</span>
+  <span class="gene" data-name="v-myc avian myelocytomatosis viral oncogene homolog">MYC</span>
+  <span class="gene" data-name="v-rel avian reticuloendotheliosis viral oncogene homolog A">RELA</span>
+  <span class="gene" data-name="valosin containing protein">VCP</span>
+  <span class="gene" data-name="vascular endothelial growth factor A">VEGFA</span>
+  <span class="gene" data-name="VCAN">VCAN</span>
+  <span class="gene" data-name="VDR">VDR</span>
+  <span class="gene" data-name="VHL">VHL</span>
+  <span class="gene" data-name="VKORC1">VKORC1</span>
+  <span class="gene" data-name="VLDLR">VLDLR</span>
+  <span class="gene" data-name="VPS13A">VPS13A</span>
+  <span class="gene" data-name="VPS13B">VPS13B</span>
+  <span class="gene" data-name="VRK1">VRK1</span>
+  <span class="gene" data-name="VWF">VWF</span>
+  <span class="gene" data-name="WAS">WAS</span>
+  <span class="gene" data-name="WASHC5">WASHC5</span>
+  <span class="gene" data-name="WDR19">WDR19</span>
+  <span class="gene" data-name="WDR35">WDR35</span>
+  <span class="gene" data-name="WDR45">WDR45</span>
+  <span class="gene" data-name="Werner syndrome, RecQ helicase-like">WRN</span>
+  <span class="gene" data-name="WFS1">WFS1</span>
+  <span class="gene" data-name="WNK1">WNK1</span>
+  <span class="gene" data-name="WNK4">WNK4</span>
+  <span class="gene" data-name="WNT10A">WNT10A</span>
+  <span class="gene" data-name="WNT3">WNT3</span>
+  <span class="gene" data-name="WNT4">WNT4</span>
+  <span class="gene" data-name="WNT5A">WNT5A</span>
+  <span class="gene" data-name="WT1">WT1</span>
+  <span class="gene" data-name="WWP1">WWP1</span>
+  <span class="gene" data-name="X-ray repair complementing defective repair in Chinese hamster cells 5">XRCC5</span>
+  <span class="gene" data-name="X-ray repair complementing defective repair in Chinese hamster cells 6">XRCC6</span>
+  <span class="gene" data-name="XDH">XDH</span>
+  <span class="gene" data-name="xeroderma pigmentosum, complementation group A">XPA</span>
+  <span class="gene" data-name="XIAP">XIAP</span>
+  <span class="gene" data-name="XK">XK</span>
+  <span class="gene" data-name="XPC">XPC</span>
+  <span class="gene" data-name="YWHAE">YWHAE</span>
+  <span class="gene" data-name="YY1AP1">YY1AP1</span>
+  <span class="gene" data-name="ZAP70">ZAP70</span>
+  <span class="gene" data-name="ZEB2">ZEB2</span>
+  <span class="gene" data-name="ZFP57">ZFP57</span>
+  <span class="gene" data-name="ZFYVE26">ZFYVE26</span>
+  <span class="gene" data-name="ZIC2">ZIC2</span>
+  <span class="gene" data-name="zinc metallopeptidase STE24">ZMPSTE24</span>
+  <span class="gene" data-name="ZMYM2">ZMYM2</span>
+  <span class="gene" data-name="ZNF341">ZNF341</span>
+</div>
+
+<footer>
+  Sources: GenAge (Build 21) &amp; MedlinePlus Genetics. Hover for full name. Click to copy.
+</footer>
+
+<script>
+document.querySelector('.genes').addEventListener('click', function(e) {
+  var gene = e.target.closest('.gene');
+  if (!gene) return;
+  navigator.clipboard.writeText(gene.textContent);
+  gene.classList.add('copied');
+  setTimeout(function() { gene.classList.remove('copied'); }, 600);
+});
+</script>
+
+</body>
+</html>
