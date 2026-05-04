@@ -101,6 +101,27 @@
     opacity: 1;
   }
 
+  .search {
+    margin-top: 0.75rem;
+    width: 100%;
+    font: inherit;
+    font-size: 0.82rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    background: #fff;
+    color: #1a1a1a;
+    outline: none;
+  }
+
+  .search:focus {
+    border-color: #1a1a1a;
+  }
+
+  .gene.hidden {
+    display: none;
+  }
+
   footer {
     margin-top: 3rem;
     padding-top: 0.75rem;
@@ -115,6 +136,7 @@
 <header>
   <h1>Human Genes</h1>
   <p class="subtitle">1,713 genes from GenAge &amp; MedlinePlus Genetics</p>
+  <input type="search" class="search" id="search" placeholder="Search genes…" autocomplete="off" autofocus>
 </header>
 
 <div class="genes">
@@ -1838,6 +1860,17 @@
 </footer>
 
 <script>
+var genes = document.querySelectorAll('.gene');
+document.getElementById('search').addEventListener('input', function(e) {
+  var q = e.target.value.trim().toLowerCase();
+  for (var i = 0; i < genes.length; i++) {
+    var g = genes[i];
+    var match = !q || g.textContent.toLowerCase().indexOf(q) !== -1
+                   || (g.dataset.name && g.dataset.name.toLowerCase().indexOf(q) !== -1);
+    g.classList.toggle('hidden', !match);
+  }
+});
+
 document.querySelector('.genes').addEventListener('click', function(e) {
   var gene = e.target.closest('.gene');
   if (!gene) return;
